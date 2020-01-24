@@ -3,12 +3,12 @@ The DiaData plugin consists of two parts: the website and the [Node.js](https://
 ### Website
 The website is divided in the following tabs:
 
-* [Registration (index.php)](#registration-(index.php))
-* [OAuth-Callback (callback.php)](#oauth-callback-(callback.php))
-* [Data download (data-download.php)](#data-download-(data-download.php))
-* [Password reset request (password-reset.php)](#password-reset-request-(password-reset.php))
-* [Password reset (password.php)](#password-reset-(password.php))
-* [Reconnect Garmin-Connect (reconnect.php)](#reconnect-garmin-connect-(reconnect.php))
+* [Registration (index.php)](#registration)
+* [OAuth-Callback (callback.php)](#oauth-callback)
+* [Data download (data-download.php)](#data-download)
+* [Password reset request (password-reset.php)](#password-reset-request)
+* [Password reset (password.php)](#password-reset)
+* [Reconnect Garmin-Connect (reconnect.php)](#reconnect-garmin-connect)
 
 
 Additionally, there is a [configuration file (config.php)](#configuration-file-(config.php)).
@@ -39,16 +39,16 @@ For [Composer](https://getcomposer.org/), the following modules should be instal
 * setasign/fpdf
 * setasign/fpdi-fpdf
 
-#### Registration (index.php)
+#### Registration
 
-#### OAuth-Callback (callback.php)
+#### OAuth-Callback
 
-#### Data download (data-download.php)
+#### Data download
 
-#### Password reset request (password-reset.php)
+#### Password reset request
 
-#### Password reset (password.php)
+#### Password reset
 
-#### Reconnect Garmin-Connect (reconnect.php)
+#### Reconnect Garmin-Connect
 
-#### Configuration file (config.php)
+#### Configuration file
