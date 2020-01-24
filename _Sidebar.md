@@ -1,0 +1,5 @@
+* [Registration](#registration)
+* [Downloading your data](#downloading-your-data)
+* [Resetting your password](#resetting-your-password)
+* [Reconnecting your Garmin-Connect account](#reconnecting-your-garmin-connect-account)
+* [Remove access permission for DiaData](#remove-access-permission-for-diadata)
