@@ -11,7 +11,7 @@ The website is divided in the following tabs:
 * [Reconnect Garmin-Connect (reconnect.php)](#reconnect-garmin-connect)
 
 
-Additionally, there is a [configuration file (config.php)](#configuration-file-(config.php)).
+Additionally, there is a [configuration file (config.php)](#configuration-file).
 
 #### Dependencies
 In order for the website to be run, you need a web server, capable of running PHP (e.g. [Apache2](https://httpd.apache.org/)), with [Composer](https://getcomposer.org/). To make sure, that the website is running without problems,  PHP should be installed with the following modules:
