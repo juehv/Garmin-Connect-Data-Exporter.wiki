@@ -7,7 +7,7 @@
 * [Remove access permission for DiaData](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#remove-access-permission-for-diadata)
 
 #### [Developer guide](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide)
-* Website
+* [Website](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide#website)
   * [Dependencies](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide#dependencies)
   * [Registration (index.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide#registration)
   * [OAuth-Callback (callback.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide#oauth-callback)
