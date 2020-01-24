@@ -15,4 +15,5 @@
   * [Password reset request (password-reset.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide#password-reset-request)
   * [Password reset (password.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide#password-reset)
   * [Reconnect Garmin-Connect (reconnect.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide#reconnect-garmin-connect)
+  * [Configuration file](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide#configuration-file)
 * Functions
