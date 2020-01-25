@@ -87,3 +87,53 @@ In the configuration file (config.php) you can change:
 * the e-mail account used to send e-mails, e.g. for resetting passwords
 * the messages and errors displayed to the users
 * the links to the function’s APIs
+
+
+***
+***
+
+### Functions
+
+The Node.js functions running on AWS Lambda divide the functionality of the plugin in the following segments:
+* [Starting user registration (start_oauth/index.js)](#starting-user-registration)
+* [Finalizing user registration (callback/index.js)](#finalizing-user-registration)
+* [Encrypting user access token secrets (encryption.js)](#encrypting-user-access-token-secrets)
+* [Ping handling (ping/index.js)](#ping-handling)
+* [Preparing fitness data for download (data_download/index.js)](#preparing-fitness-data-for-download)
+* [Converting fitness data to the OpenDiabetesVault format (odv_converter.js)](#converting-fitness-data-to-the-OpenDiabetesVault-format)
+* [Resetting user passwords (password_reset/index.js)](#resetting-user-passwords)
+
+
+***
+
+####  Starting user registration
+
+
+***
+
+####  Finalizing user registration
+
+
+***
+
+####  Encrypting user access token secrets
+
+
+***
+
+####  Ping handling
+
+
+***
+
+####  Preparing fitness data for download
+
+
+***
+
+#### Converting fitness data to the OpenDiabetesVault format
+
+
+***
+
+####  Resetting user passwords
