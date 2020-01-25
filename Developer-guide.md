@@ -103,37 +103,65 @@ The Node.js functions running on AWS Lambda divide the functionality of the plug
 * [Converting fitness data to the OpenDiabetesVault format (odv_converter.js)](#converting-fitness-data-to-the-OpenDiabetesVault-format)
 * [Resetting user passwords (password_reset/index.js)](#resetting-user-passwords)
 
+The access.json file is used to store the consumer-key, consumer-secret, the website’s authorization secret and the password used for encrypting and decrypting the user access token’s secrets. It is used in order for the Node.js functions to be able to access these values without the need of directly writing them in the functions.
+
 
 ***
 
 ####  Starting user registration
+The start_oauth function uses the following libraries:
+* [request](https://github.com/request/request)
+* [oauth-1.0a](https://github.com/ddo/oauth-1.0a)
+* [crypto](https://nodejs.org/api/crypto.html)
+* [querystring](https://nodejs.org/api/querystring.html)
+* [fs](https://nodejs.org/api/fs.html)
+* [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
 
 
 ***
 
 ####  Finalizing user registration
-
+The callback function uses the following libraries:
+* [request](https://github.com/request/request)
+* [oauth-1.0a](https://github.com/ddo/oauth-1.0a)
+* [crypto](https://nodejs.org/api/crypto.html)
+* [fs](https://nodejs.org/api/fs.html)
+* [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
 
 ***
 
 ####  Encrypting user access token secrets
-
+The encryption.js function uses the following functions:
+* [crypto](https://nodejs.org/api/crypto.html)
+* [buffer](https://nodejs.org/api/buffer.html)
+It either encrypts or decrypts the given text with a given password. The boolean decryptBool specifies which functionality you want (true for decryption). The encryption uses utf8 input, hex output and a randomly generated initialization vector.
 
 ***
 
 ####  Ping handling
-
+The ping function uses the following libraries:
+* [request](https://github.com/request/request)
+* [oauth-1.0a](https://github.com/ddo/oauth-1.0a)
+* [crypto](https://nodejs.org/api/crypto.html)
+* [fs](https://nodejs.org/api/fs.html)
+* [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
 
 ***
 
 ####  Preparing fitness data for download
-
+The data_download function uses the following libraries:
+* [fs](https://nodejs.org/api/fs.html)
+* [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
 
 ***
 
 #### Converting fitness data to the OpenDiabetesVault format
+The odv_converter.js function receives fitness data as a JSON object and the type of the fitness data as a string. Depending on the type, different values are read from the JSON object, which are used to create one or more vault entries. Finally the array containing the vault entries is returned, possibly empty, if the type was not recognized.
 
 
 ***
 
 ####  Resetting user passwords
+The password_reset function uses the following libraries:
+* [fs](https://nodejs.org/api/fs.html)
+* [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
