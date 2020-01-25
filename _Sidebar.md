@@ -16,6 +16,7 @@
   * [Password reset (password.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#password-reset)
   * [Reconnect Garmin-Connect (reconnect.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#reconnect-garmin-connect)
   * [Configuration file (config.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#configuration-file)
+
 * [Functions](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions)
   * [Starting user registration (start_oauth/index.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#starting-user-registration)
   * [Finalizing user registration (callback/index.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#finalizing-user-registration)
