@@ -117,6 +117,12 @@ The start_oauth function uses the following libraries:
 * [fs](https://nodejs.org/api/fs.html)
 * [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
 
+The function starts with configuring the database and reading in the access.json. Then it checks, how many attributes were received from the website, in order to distinguish a new user registration from an existing user reconnecting his account.
+
+In case the user wants to create a new account, the function checks, if the given e-mail address is already registered in the database or not. If not, it jumps to the contact_garmin method to start communication with Garmin.
+In case the user wants to reconnect his existing account, the function validates the given password hash for the given e-mail address using the database. If the password hash is correct it jumps to the contact_garmin method to start communication with Garmin.
+
+The contact_garmin function validates the received authorization secret using the data from the access.json. Then it uses the OAuth library to contact the Garmin API, which sends a request token with a secret as an answer. Finally it stores the request token in the database and redirects the user to an URL, which is put together using the request token. At the URL the user is asked to confirm the connection of his Garmin-Connect Account with DiaData. 
 
 ***
 
