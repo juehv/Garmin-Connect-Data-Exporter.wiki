@@ -117,12 +117,13 @@ The start_oauth function uses the following libraries:
 * [fs](https://nodejs.org/api/fs.html)
 * [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
 
-The function starts with configuring the database and reading in the access.json. Then it checks, how many attributes were received from the website, in order to distinguish a new user registration from an existing user reconnecting his account.
-
+The function starts with reading in the access.json. Then it checks, how many attributes were received from the website, in order to distinguish a new user registration from an existing user reconnecting his account.
 In case the user wants to create a new account, the function checks, if the given e-mail address is already registered in the database or not. If not, it jumps to the contact_garmin method to start communication with Garmin.
+
 In case the user wants to reconnect his existing account, the function validates the given password hash for the given e-mail address using the database. If the password hash is correct it jumps to the contact_garmin method to start communication with Garmin.
 
 The contact_garmin function validates the received authorization secret using the data from the access.json. Then it uses the OAuth library to contact the Garmin API, which sends a request token with a secret as an answer. Finally it stores the request token in the database and redirects the user to an URL, which is put together using the request token. At the URL the user is asked to confirm the connection of his Garmin-Connect Account with DiaData. 
+
 
 ***
 
@@ -134,12 +135,18 @@ The callback function uses the following libraries:
 * [fs](https://nodejs.org/api/fs.html)
 * [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
 
+The function starts with reading the request token and the verifier from the Garmin API’s request and the data from the access.json. Then it redirects the user to a website telling him to wait a few minutes, until his registration is complete.
+
+After that the function reads the request token’s secret from the database, creates an OAuth signature, uses the signature to make a post request to the Garmin API and deletes the request token from the database, as it is not needed anymore.
+Finally, the User Access Token received as an answer to the post request is stored in the database twice. Once together with its secret, and once it is added to the entry containing the users e-mail address and password hash.
+
 ***
 
 ####  Encrypting user access token secrets
 The encryption.js function uses the following functions:
 * [crypto](https://nodejs.org/api/crypto.html)
 * [buffer](https://nodejs.org/api/buffer.html)
+
 It either encrypts or decrypts the given text with a given password. The boolean decryptBool specifies which functionality you want (true for decryption). The encryption uses utf8 input, hex output and a randomly generated initialization vector.
 
 ***
@@ -152,12 +159,17 @@ The ping function uses the following libraries:
 * [fs](https://nodejs.org/api/fs.html)
 * [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
 
+The function starts with reading in the access.json and parsing the JSON data received from the ping call. It sends statuscode 200 back to the Garmin API and updates the database entry containing e-mail address, password hash and User Access Token in order to add the received userId to the user.
+
+After that, the function creates an OAuth signature and uses the URL received in the beginning to make a get request. The answer to that request contains the fitness data we want to store, so the function checks, if the received entry is already present in the database. If not, the new entry is written into the database.
 ***
 
 ####  Preparing fitness data for download
 The data_download function uses the following libraries:
 * [fs](https://nodejs.org/api/fs.html)
 * [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
+
+The function starts with reading in and the e-mail address and password hash received from the website and the access.json. After validating the authorization secret, the User Access Token and userId belonging to the e-mail address are read from the database. Using the userId, the database is scanned for all relevant fitness data entries. In case no userId was found, the User Access Token is used instead. Calling the odv_converter with data and type the found entries are converted to ODV and then all appended to a string. In the end the string gets returned to the website, which builds it into a .json file and hands it to the user as a download.
 
 ***
 
@@ -171,3 +183,9 @@ The odv_converter.js function receives fitness data as a JSON object and the typ
 The password_reset function uses the following libraries:
 * [fs](https://nodejs.org/api/fs.html)
 * [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
+
+The function starts with reading in the access.json. Depending on the amount of parameters received from the website, the function needs to create a new password reset request or actually change a password.
+
+In case a request should be created, the authorization secret is validated, the parameters from the website are read in and the user’s database entry belonging to the received e-mail address is updated, adding the current timestamp and the received random value. Depending on the success of the update, “error” or “success” is sent back to the website.
+
+In case a password should be changed, the authorization secret is validated, the parameters from the website are read in and the needed timestamp and random value are read from the database. If the timestamp is too old, an error message is sent to the website. If not, the new password hash, which was received from the website, is used to overwrite the old password hash stored in the database.
