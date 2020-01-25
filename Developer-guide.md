@@ -1,2 +1,49 @@
-The DiaData plugin consists of two parts: the website and the [Node.js](https://nodejs.org/en/about/) functions. While the users interact with the website, which needs to be running on a web server, the website triggers different functions, which then are executed on [AWS Lambda](https://aws.amazon.com/lambda/features/?nc1=h_ls). All of the data is being stored in [DynamoDB](https://aws.amazon.com/dynamodb/?nc1=h_ls) tables connected to the functions.
+The DiaData plugin consists of two parts: the website and the [Node.js](https://nodejs.org/en/about/) [functions](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions). While the users interact with the [website](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website), which needs to be running on a web server, the [website](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website) triggers different [functions](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions), which then are executed on [AWS Lambda](https://aws.amazon.com/lambda/features/?nc1=h_ls). All of the data is being stored in [DynamoDB](https://aws.amazon.com/dynamodb/?nc1=h_ls) tables connected to the [functions](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions).
 
+*** 
+
+The workflow of the plugin is the following:
+#### User registration
+* a new user enters his information into the [registration website](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#registration)
+* the website transmits the received information to the [start_oauth function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#starting-user-registration)
+* the functions communicates with Garmin and redirects the user to a verification site
+* the user agrees to the connection of his Garmin-Connect account with DiaData
+* Garmin redirects the user to the API of the [callback function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#finalizing-user-registration)
+* the function requests a User Access Token from Garmin and redirects the user to the [oauth-callback site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#oauth-callback)
+* the site tells the user to wait a few minutes, until his account is created
+
+***
+
+#### Receiving and storing fitness data
+* the Garmin API sends a ping notification to the [ping handler function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#ping-handling)
+* the function requests the fitness data from the URL, that was received with the ping, and stores it into the database
+
+
+*** 
+
+#### Downloading data
+* a user enters his e-mail address and password on the [data-download site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#data-download)
+* the site contacts the [data-download function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#preparing-fitness-data-for-download)
+* the functions collects the data from the database, converts it into ODV using the [odv-converter](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#converting-fitness-data-to-the-OpenDiabetesVault-format) and sends it back to the [data-download site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#data-download)
+* the site hands over the data to the user in form of a .json file
+
+*** 
+
+#### Resetting a password
+* a user enters his e-mail address on the [password-reset request site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#password-reset-request)
+* the site contacts the [password reset function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#resetting-user-passwords) transmitting the e-mail address
+* the function sends an error message, if the e-mail address is not registered, or creates a request and sends a success message back to the [password-reset request site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#password-reset-request)
+* the site sends an e-mail to the user containing a link to the [password reset site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#password-reset)
+* if the user clicks on the link and enters his desired password, the site transmits the password’s hash to the [password reset function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#resetting-user-passwords)
+* the function stores the new password hash
+
+*** 
+
+#### Reconnecting an account
+* a user enters his e-mail address and password on the [reconnect site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#reconnect-garmin-connect)
+* the website transmits the received information to the [start_oauth function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#starting-user-registration)
+* the functions checks, if the received password hash is correct, and then communicates with Garmin and redirects the user to a verification site
+* the user agrees to the connection of his Garmin-Connect account with DiaData
+* Garmin redirects the user to the API of the [callback function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#finalizing-user-registration)
+* the function requests a User Access Token from Garmin and redirects the user to the [oauth-callback site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#oauth-callback)
+* the site tells the user to wait a few minutes, until his account is created
