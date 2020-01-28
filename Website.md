@@ -38,6 +38,7 @@ For [Composer](https://getcomposer.org/), the following modules should be instal
 * ext-gd
 * setasign/fpdf
 * setasign/fpdi-fpdf
+* phpseclib/phpseclib
 
 ***
 
@@ -55,7 +56,7 @@ The Oauth-Callback site (callback.php) is only used, when the Garmin website red
 ***
 
 #### Data download
-The Data download site (data-download.php) checks if the input forms contain text and if the e-mail address has the correct form, hashes the password using sha3-512 and makes a post request to the data_download function’s API. The request contains the authentication secret, the users e-mail address and the hashed password. Then the website either displays an error message, telling the user the entered password was wrong, or sends the required JSON file containing the users data to the users browser.
+The Data download site (data-download.php) checks if the input forms contain text and if the e-mail address has the correct form, hashes the password using sha3-512 and makes a post request to the data_download function’s API. The request contains the authentication secret, the users e-mail address and the hashed password. Then the website either displays an error message, telling the user the entered password was wrong, or decrypts the received fitness data and sends the required JSON file containing the users fitness data to the users browser.
 
 ***
 
@@ -84,3 +85,4 @@ In the configuration file (config.php) you can change:
 * the e-mail account used to send e-mails, e.g. for resetting passwords
 * the messages and errors displayed to the users
 * the links to the function’s APIs
+* the private RSA key used to decrypt the received fitness data
