@@ -7,7 +7,7 @@ The Node.js functions running on AWS Lambda divide the functionality of the plug
 * [Converting fitness data to the OpenDiabetesVault format (odv_converter.js)](#converting-fitness-data-to-the-OpenDiabetesVault-format)
 * [Resetting user passwords (password_reset/index.js)](#resetting-user-passwords)
 
-The access.json file is used to store the consumer-key, consumer-secret, the website’s authorization secret and the password used for encrypting and decrypting the user access token’s secrets. It is used in order for the Node.js functions to be able to access these values without the need of directly writing them in the functions.
+The access.json file is used to store the consumer-key, consumer-secret, the website’s authorization secret, the password used for encrypting and decrypting the user access token’s secrets, the password used for encrypting and decrypting the fitness data stored in the database and the public RSA key used for encrypting the fitness data before sending it to the website. It is used in order for the Node.js functions to be able to access these values without the need of directly writing them in the functions.
 
 
 ***
@@ -46,7 +46,7 @@ Finally, the User Access Token received as an answer to the post request is stor
 
 ***
 
-####  Encrypting user access token secrets
+####  Encrypting user access token secrets and fitness data
 The encryption.js function uses the following functions:
 * [crypto](https://nodejs.org/api/crypto.html)
 * [buffer](https://nodejs.org/api/buffer.html)
@@ -65,15 +65,18 @@ The ping function uses the following libraries:
 
 The function starts with reading in the access.json and parsing the JSON data received from the ping call. It sends statuscode 200 back to the Garmin API and updates the database entry containing e-mail address, password hash and User Access Token in order to add the received userId to the user.
 
-After that, the function creates an OAuth signature and uses the URL received in the beginning to make a get request. The answer to that request contains the fitness data we want to store, so the function checks, if the received entry is already present in the database. If not, the new entry is written into the database.
+After that, the function creates an OAuth signature and uses the URL received in the beginning to make a get request. The answer to that request contains the fitness data we want to store, so the function checks, if the received entry is already present in the database. If not, the actual fitness data is symmetrically encrypted and the new entry is written into the database.
 ***
 
 ####  Preparing fitness data for download
 The data_download function uses the following libraries:
 * [fs](https://nodejs.org/api/fs.html)
 * [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
+* [node-rsa](https://www.npmjs.com/package/node-rsa)
 
-The function starts with reading in and the e-mail address and password hash received from the website and the access.json. After validating the authorization secret, the User Access Token and userId belonging to the e-mail address are read from the database. Using the userId, the database is scanned for all relevant fitness data entries. In case no userId was found, the User Access Token is used instead. Calling the odv_converter with data and type the found entries are converted to ODV and then all appended to a string. In the end the string gets returned to the website, which builds it into a .json file and hands it to the user as a download.
+The function starts with reading in and the e-mail address and password hash received from the website and the access.json. After validating the authorization secret, the User Access Token and userId belonging to the e-mail address are read from the database. Using the userId, the database is scanned for all relevant fitness data entries. In case no userId was found, the User Access Token is used instead.
+
+After decrypting the fitness data, calling the odv_converter with the decrypted data and type the found entries are converted to ODV and then all appended to a string. In the end the string gets encrypted asymmetrically using the [node-rsa](https://www.npmjs.com/package/node-rsa) library and returned to the website, which decrypts it, builds it into a .json file and hands it to the user as a download.
 
 ***
 
