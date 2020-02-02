@@ -4,10 +4,11 @@
 * [Downloading your data](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#downloading-your-data)
 * [Resetting your password](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#resetting-your-password)
 * [Reconnecting your Garmin-Connect account](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#reconnecting-your-garmin-connect-account)
-* [Remove access permission for DiaData](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#remove-access-permission-for-diadata)
+* [Remove access permission for DiaConvert](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#remove-access-permission-for-DiaConvert)
 
 #### [Developer guide](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide)
 * [Overview](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide#overview)
+* [Setup](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Setup)
 * [Website](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website)
   * [Dependencies](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#dependencies)
   * [Registration (index.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#registration)
