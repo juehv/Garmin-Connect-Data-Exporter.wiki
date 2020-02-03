@@ -45,17 +45,18 @@ Create a function, choose runtime “Node.js 10.x” and add the code from /BP20
 ### Website setup
 
 In order to be able to host the website, you need to have a server capable of running a webserver. Running the website using composer is the preferred method, as it enables you to update the used packages easily. Apart from that, running it without composer is possible as well.
-In case you are going to host the website without using composer, skip steps 3 and 6.
+In case you are going to host the website without using composer, skip steps 4 and 7.
 
 1. Make sure PHP and a webserver are installed on your server.
 2. Install the following PHP-extensions: php7.2-zip, php7.2-gd, php7.2-curl, php7.2-zip, php-fpm, php7.2-fpm, php7.2-cli, php7.2-common. According to the PHP-version you are using (“php --version”), 7.2 needs to be replaced with your version.
-3. Install composer following [this](https://getcomposer.org/doc/00-intro.md) instructions.
-4. Upload the contents from /BP2019Garmin/website/public to /var/www/html on your server
-5. Upload everything else from within /BP2019Garmin/website to /var/www on your server (exclude /BP2019Garmin/website/public in this step)
-6. Execute “composer install” in /var/www
-7. Restart the webserver
+3. Delete index.html in /var/www/html on your server
+4. Install composer following [this](https://getcomposer.org/doc/00-intro.md) instructions.
+5. Upload the contents from /BP2019Garmin/website/public to /var/www/html on your server
+6. Upload everything else from within /BP2019Garmin/website to /var/www on your server (exclude /BP2019Garmin/website/public in this step)
+7. Execute “composer install” in /var/www
+8. Restart the webserver
 
-Finally, you need to change the values in the config.php in /var/www:
+Now you need to change the values in the config.php in /var/www:
 * $secret: the app_secret from your access.json
 * $start_oauth_link: the link to the API of your start_oauth function
 * $password_reset_link: the link to the API of your password_reset function
@@ -74,3 +75,6 @@ Finally, you need to change the values in the config.php in /var/www:
 * $pw_sender_mail: sender address displayed in the password reset mails
 * $pw_sender_name: sender name displayed in the password reset mails
 * $pw_mail_content_link: URL leading to your website
+
+Finally, you need to change the $reg_privacy_path in line 23 in “de.php” and “en.php” (in /var/www). Fill in the paths to the according privacy-protection files.
+
