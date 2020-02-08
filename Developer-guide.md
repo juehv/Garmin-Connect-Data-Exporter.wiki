@@ -7,13 +7,26 @@ Instructions for setup can be found [here](https://github.com/jjoonnaasss/BP2019
 
 The workflow of the plugin is the following:
 #### User registration
-* a new user enters his information into the [registration website](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#registration)
+* a new user enters his information into the [registration website](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#registration)
 * the website transmits the received information to the [start_oauth function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#starting-user-registration)
 * the functions communicates with Garmin and redirects the user to a verification site
 * the user agrees to the connection of his Garmin-Connect account with DiaConvert
 * Garmin redirects the user to the API of the [callback function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#finalizing-user-registration)
 * the function requests a User Access Token from Garmin and redirects the user to the [oauth-callback site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#oauth-callback)
 * the site tells the user to wait a few minutes, until his account is created
+
+***
+
+#### Connecting with Google Fit
+* a user clicks the button on the [google connection website](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#google-connection)
+* the site redirects him to a Google website
+* the user logs in with his Google account and agrees to sharing his data with DiaConvert
+* Google redirects the user to the [google callback website](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#google-callback)
+* the user chooses, if he wants to link an existing DiaConvert account or create a new one, and enters the needed information
+* the website transmits the received information to the [google_registration function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#connecting-with-google)
+* the function either checks, if the received password was correct and updates the existing account with the Google token, or creates a new account with the received data and the Google token
+* the function sends feedback to the website, which displays the according success- or error- message to the user
+
 
 ***
 
@@ -50,4 +63,3 @@ The workflow of the plugin is the following:
 * Garmin redirects the user to the API of the [callback function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#finalizing-user-registration)
 * the function requests a User Access Token from Garmin and redirects the user to the [oauth-callback site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#oauth-callback)
 * the site tells the user to wait a few minutes, until his account is created
- 
