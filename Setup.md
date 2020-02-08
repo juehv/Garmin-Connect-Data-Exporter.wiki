@@ -10,7 +10,15 @@ The access.json has different values, that need to be filled in:
 * dataEncPW: the password used to symmetrically en-/decrypt the fitness data, create a random string with 32 characters for that
 * pubKey: the public rsa key used to encrypt the fitness data before sending it to the website, create a rsa key pair, fill in the public key and save the private key for later
 
-After creating these values, create a ZIP file containing only your access.json. Then create layers on AWS Lambda (go to AWS Lambda -> Layers), one for each of this ZIP file and every ZIP file in /BP2019Garmin/lambda layers. While doing this, choose Node.js 10.x as a compatible runtime.
+Now do the same for the google_access.json. It needs the following values:
+* id: the client ID from the Google API Console
+* secret: the client secret from the Google API Console
+* app_secret: the secret used to verify the website’s calls to the Lambda-APIs, create a random string for that
+* encPW: the password used to symmetrically en-/decrypt the refresh tokens, create a random string with 32 characters for that
+* dataEncPW: the password used to symmetrically en-/decrypt the fitness data, create a random string with 32 characters for that
+
+After creating these values, create a ZIP file containing only your access.json and a ZIP file containing only your google_access.json.
+Then create layers on AWS Lambda (go to AWS Lambda -> Layers), one for each of this two ZIP files and every ZIP file in /BP2019Garmin/lambda layers. While doing this, choose Node.js 10.x as a compatible runtime.
 
 Now you need to go to DynamoDB and create the following tables: 
 * FitnessData: partition key = “UserID”, sort key = “SummaryID”
@@ -35,10 +43,13 @@ Create a function, choose runtime “Node.js 10.x” and add the code from /BP20
 Create a function, choose runtime “Node.js 10.x” and add the code from /BP2019Garmin/ping/index.js. Then add an API Gateway and the oauth-, request-, access- and encryption-layers. Change the timeout setting to 30 seconds and give the function access to the FitnessData, UserAccessTokens and UserData tables.
 
 #### data_download
-Create a function, choose runtime “Node.js 10.x” and add the code from /BP2019Garmin/ data_download/index.js. Then add an API Gateway and the jszip-, node-rsa-, access-, encryption- and odv_converter-layers. Change the timeout setting to 30 seconds and give the function access to the FitnessData and UserData tables.
+Create a function, choose runtime “Node.js 10.x” and add the code from /BP2019Garmin/data_download/index.js. Then add an API Gateway and the jszip-, node-rsa-, access-, encryption- and odv_converter-layers. Change the timeout setting to 30 seconds and give the function access to the FitnessData and UserData tables.
 
 #### password_reset
-Create a function, choose runtime “Node.js 10.x” and add the code from /BP2019Garmin/ password_reset/index.js. Then add an API Gateway and the access-layer. Change the timeout setting to 30 seconds and give the function access to the UserData table.
+Create a function, choose runtime “Node.js 10.x” and add the code from /BP2019Garmin/password_reset/index.js. Then add an API Gateway and the access-layer. Change the timeout setting to 30 seconds and give the function access to the UserData table.
+
+#### google_registration
+Create a function, choose runtime “Node.js 10.x” and add the code from /BP2019Garmin/google_registration/index.js. Then add an API Gateway and the google_access- and googleapis-layers.  Change the timeout setting to 30 seconds and give the function access to the UserData table.
 
 ***
 
@@ -60,6 +71,7 @@ Now you need to change the values in the config.php in /var/www:
 * $secret: the app_secret from your access.json
 * $start_oauth_link: the link to the API of your start_oauth function
 * $password_reset_link: the link to the API of your password_reset function
+* $google_link: the link to the API of your google_registration function
 * $dd_link: the link to the API of your data_download function
 * $dd_rsa_private_key: the rsa private key you created for your access.json
 * $SMTPSecure: either “tls” or “ssl”, depends on the mail provider you are using
@@ -77,4 +89,3 @@ Now you need to change the values in the config.php in /var/www:
 * $pw_mail_content_link: URL leading to your website
 
 Finally, you need to change the $reg_privacy_path in line 23 in “de.php” and “en.php” (in /var/www). Fill in the paths to the according privacy-protection files.
-
