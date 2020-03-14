@@ -2,7 +2,9 @@ If you want to run DiaConvert yourself, you need to setup both the website and t
 
 
 ### Preparations
+
 The access.json has different values, that need to be filled in:
+
 * key: the consumer-key of your Garmin-Connect application
 * secret: the consumer-secret of your Garmin-Connect application
 * app_secret: the secret used to verify the website’s calls to the Lambda-APIs, create a random string for that
@@ -11,20 +13,42 @@ The access.json has different values, that need to be filled in:
 * pubKey: the public rsa key used to encrypt the fitness data before sending it to the website, create a rsa key pair, fill in the public key and save the private key for later
 
 Now do the same for the google_access.json. It needs the following values:
+
 * id: the client ID from the Google API Console
 * secret: the client secret from the Google API Console
 * app_secret: the secret used to verify the website’s calls to the Lambda-APIs, create a random string for that
 * encPW: the password used to symmetrically en-/decrypt the refresh tokens, create a random string with 32 characters for that
 * dataEncPW: the password used to symmetrically en-/decrypt the fitness data, create a random string with 32 characters for that
 
-After creating these values, create a ZIP file containing only your access.json and a ZIP file containing only your google_access.json.
-Then create layers on AWS Lambda (go to AWS Lambda -> Layers), one for each of this two ZIP files and every ZIP file in /BP2019Garmin/lambda layers. While doing this, choose Node.js 10.x as a compatible runtime.
 
-Now you need to go to DynamoDB and create the following tables: 
-* FitnessData: partition key = “UserID”, sort key = “SummaryID”
-* RequestToken: partition key = “Token” 
-* UserAccessTokens: partition key = “UAT”
-* UserData: partition key = “Mail”
+1. After creating these values, create a ZIP file (access.zip) containing only 
+your access.json and a ZIP file (google_access.zip) containing only your google_access.json.
+2. Open the [AWS management console](console.aws.amazon.com/console); then, under "AWS services", click on Lambda.
+Alternatively, click [here](console.aws.amazon.com/lambda).
+3. Click on "Layers" in the sidebar on the left.
+4. Repeat the following steps for access.zip, google_access.zip and every ZIP file
+in the repo's "lambda layers" folder:
+* Click on "Create layer".
+* As the name, enter the filename of the ZIP file without the .zip suffix
+(e.g. for access.zip, enter access)
+* Click on "Upload" and select the file.
+* Under "Compatible runtimes", select Node.js 10.x.
+* Click on "Create".
+5. Now, set up the DynamoDB tables.
+Click on "Services" in the navbar at the top and select "DynamoDB" or click [here](console.aws.amazon.com/dynamodb).
+6. Click on "Create table".
+7. Enter "FitnessData" for the table name and "UserID" for the partition key.
+8. Check "Add sort key" and enter "SummaryID".
+9. Click "Create".
+10. Click on "Create table".
+11. Enter "RequestToken" for the table name and "Token" for the partition key.
+12. Click "Create".
+13. Click on "Create table".
+14. Enter "UserAccessTokens" for the table name and "UAT" for the partition key.
+15. Click "Create".
+16. Click on "Create table".
+17. Enter "UserData" for the table name and "Mail" for the partition key.
+18. Click "Create".
 
 After that, proceed to setting up the different Lambda functions.
 
@@ -32,24 +56,420 @@ After that, proceed to setting up the different Lambda functions.
 
 ### Lambda functions setup
 
-#### start_oauth
-Create a function, choose runtime “Node.js 10.x” and add the code from /BP2019Garmin/start_oauth/index.js. Then add an API Gateway and the oauth-, request- and access-layers. Change the timeout setting to 30 seconds and give the function access to the RequestToken, UserAccessTokens and UserData tables.
+To get to the AWS Lambda functions overview, open the [Lambda dashboard](console.aws.amazon.com/lambda) and
+click on "Functions".
 
-#### callback
-Create a function, choose runtime “Node.js 10.x” and add the code from /BP2019Garmin/callback/index.js. Then add an API Gateway and the oauth-, request-, access- and encryption-layers. Change the timeout setting to 30 seconds and give the function access to the RequestToken, UserAccessTokens and UserData tables.
+#### Find DynamoDB Table ARNs
+1. Under Services, open "DynamoDB".
+2. Click on "Tables".
+3. For each table, do the following:
+* Click on the table's name on the left.
+* In the "Overview" tab, find the entry "Amazon Resource Name (ARN)" and note its value (this will be needed later).
 
+#### Create start_oauth
+1. In the AWS Lambda functions overview, click on "Create function".
+2. Under "Function name", enter "start_oauth".
+3. Under "Runtime", select "Node.js 10.x".
+4. Click on "Create function".
+5. In the code editor under "Function code", copy & paste the contents of "start_oauth/index.js".
+(If you don't see an editor, select "Edit code inline" under "Code entry type".)
+6. Under "Designer", click on "Add trigger".
+7. Select "API Gateway".
+8. Under "API", select "Create a new API".
+9. Under "Template", select "REST API".
+10. Under "Security", select "Open".
+11. Click on "Additional settings".
+12. Under "API name", enter "lambda-api".
+11. Click on the orange "Add" Button.
+12. You should now be back to the configuration tab for the "start_oauth" lambda. Under "Designer", click on "Layers".
+13. Click on "Add a Layer".
+14. Under "Name", select "oauth".
+15. Under "Version", select the highest version (there should only be a version 1).
+16. Click on "Add".
+17. Repeat the last four steps for the layers "request" and "access".
+18. Under "Designer", click on "start_oauth".
+19. Scroll down to "Basic settings" and click "Edit".
+20. Set "Timeout" to 30 seconds.
+21. Click on "save".
+22. Under "Execution Role", click on "View the role [...] on the IAM console."
+23. Click on "Add inline policy".
+25. Switch to the "JSON" tab and enter the following
+(replace {RequestToken ARN}, {UserAccessTokens ARN} and {UserData ARN} with
+the Amazon Resource Names (ARNs) of the RequestToken, UserAccessTokens and UserData tables):
 
-#### ping
-Create a function, choose runtime “Node.js 10.x” and add the code from /BP2019Garmin/ping/index.js. Then add an API Gateway and the oauth-, request-, access- and encryption-layers. Change the timeout setting to 30 seconds and give the function access to the FitnessData, UserAccessTokens and UserData tables.
+```{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:DescribeReservedCapacityOfferings",
+                "dynamodb:ListGlobalTables",
+                "dynamodb:ListTables",
+                "dynamodb:DescribeReservedCapacity",
+                "dynamodb:ListBackups",
+                "dynamodb:PurchaseReservedCapacityOfferings",
+                "dynamodb:DescribeLimits",
+                "dynamodb:ListStreams"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "VisualEditor1",
+            "Effect": "Allow",
+            "Action": "dynamodb:*",
+            "Resource": [
+                "{RequestToken ARN}",
+                "{UserAccessTokens ARN}",
+                "{UserData ARN}",
+                "arn:aws:dynamodb:*:*:table/*/index/*",
+                "arn:aws:dynamodb:*:*:table/*/stream/*",
+                "arn:aws:dynamodb:*:*:table/*/backup/*",
+                "arn:aws:dynamodb::*:global-table/*"
+            ]
+        }
+    ]
+}
+```
 
-#### data_download
-Create a function, choose runtime “Node.js 10.x” and add the code from /BP2019Garmin/data_download/index.js. Then add an API Gateway and the jszip-, node-rsa-, access-, encryption- and odv_converter-layers. Change the timeout setting to 30 seconds and give the function access to the FitnessData and UserData tables.
+26. Click on "Review Policy".
+27. Under "Name", enter "Access"
+28. Click on "Create Policy".
 
-#### password_reset
-Create a function, choose runtime “Node.js 10.x” and add the code from /BP2019Garmin/password_reset/index.js. Then add an API Gateway and the access-layer. Change the timeout setting to 30 seconds and give the function access to the UserData table.
+#### Create callback
+1. In the AWS Lambda functions overview, click on "Create function".
+2. Under "Function name", enter "callback".
+3. Under "Runtime", select "Node.js 10.x".
+4. Click on "Create function".
+5. In the code editor under "Function code", copy & paste the contents of "callback/index.js".
+(If you don't see an editor, select "Edit code inline" under "Code entry type".)
+6. Under "Designer", click on "Add trigger".
+7. Select "API Gateway".
+8. Under "API", select "lambda-api".
+10. Under "Security", select "Open".
+9. Click on "Add".
+12. You should now be back to the configuration tab for the "callback" lambda. Under "Designer", click on "Layers".
+13. Click on "Add a Layer".
+14. Under "Name", select "oauth".
+15. Under "Version", select the highest version (there should only be a version 1).
+16. Click on "Add".
+17. Repeat the last four steps for the layers "request", "access" and "encryption".
+18. Under "Designer", click on "callback".
+19. Scroll down to "Basic settings" and click "Edit".
+20. Set "Timeout" to 30 seconds.
+21. Click on "save".
+22. Under "Execution Role", click on "View the role [...] on the IAM console."
+23. Click on "Add inline policy".
+25. Switch to the "JSON" tab and enter the following
+(replace {RequestToken ARN}, {UserAccessTokens ARN} and {UserData ARN} with
+the Amazon Resource Names (ARNs) of the RequestToken, UserAccessTokens and UserData tables):
 
-#### google_registration
-Create a function, choose runtime “Node.js 10.x” and add the code from /BP2019Garmin/google_registration/index.js. Then add an API Gateway and the google_access- and googleapis-layers.  Change the timeout setting to 30 seconds and give the function access to the UserData table.
+```{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:DescribeReservedCapacityOfferings",
+                "dynamodb:ListGlobalTables",
+                "dynamodb:ListTables",
+                "dynamodb:DescribeReservedCapacity",
+                "dynamodb:ListBackups",
+                "dynamodb:PurchaseReservedCapacityOfferings",
+                "dynamodb:DescribeLimits",
+                "dynamodb:ListStreams"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "VisualEditor1",
+            "Effect": "Allow",
+            "Action": "dynamodb:*",
+            "Resource": [
+                "{RequestToken ARN}",
+                "{UserAccessTokens ARN}",
+                "{UserData ARN}",
+                "arn:aws:dynamodb:*:*:table/*/index/*",
+                "arn:aws:dynamodb:*:*:table/*/stream/*",
+                "arn:aws:dynamodb:*:*:table/*/backup/*",
+                "arn:aws:dynamodb::*:global-table/*"
+            ]
+        }
+    ]
+}
+```
+
+26. Click on "Review Policy".
+27. Under "Name", enter "Access"
+28. Click on "Create Policy".
+
+#### Create ping
+1. In the AWS Lambda functions overview, click on "Create function".
+2. Under "Function name", enter "ping".
+3. Under "Runtime", select "Node.js 10.x".
+4. Click on "Create function".
+5. In the code editor under "Function code", copy & paste the contents of "ping/index.js".
+(If you don't see an editor, select "Edit code inline" under "Code entry type".)
+6. Under "Designer", click on "Add trigger".
+7. Select "API Gateway".
+8. Under "API", select "lambda-api".
+10. Under "Security", select "Open".
+9. Click on "Add".
+12. You should now be back to the configuration tab for the "ping" lambda. Under "Designer", click on "Layers".
+13. Click on "Add a Layer".
+14. Under "Name", select "oauth".
+15. Under "Version", select the highest version (there should only be a version 1).
+16. Click on "Add".
+17. Repeat the last four steps for the layers "request", "access" and "encryption".
+18. Under "Designer", click on "ping".
+19. Scroll down to "Basic settings" and click "Edit".
+20. Set "Timeout" to 30 seconds.
+21. Click on "save".
+22. Under "Execution Role", click on "View the role [...] on the IAM console."
+23. Click on "Add inline policy".
+25. Switch to the "JSON" tab and enter the following
+(replace {FitnessData ARN}, {UserAccessTokens ARN} and {UserData ARN} with
+the Amazon Resource Names (ARNs) of the FitnessData, UserAccessTokens and UserData tables):
+
+```{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:DescribeReservedCapacityOfferings",
+                "dynamodb:ListGlobalTables",
+                "dynamodb:ListTables",
+                "dynamodb:DescribeReservedCapacity",
+                "dynamodb:ListBackups",
+                "dynamodb:PurchaseReservedCapacityOfferings",
+                "dynamodb:DescribeLimits",
+                "dynamodb:ListStreams"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "VisualEditor1",
+            "Effect": "Allow",
+            "Action": "dynamodb:*",
+            "Resource": [
+                "{FitnessData ARN}",
+                "{UserAccessTokens ARN}",
+                "{UserData ARN}",
+                "arn:aws:dynamodb:*:*:table/*/index/*",
+                "arn:aws:dynamodb:*:*:table/*/stream/*",
+                "arn:aws:dynamodb:*:*:table/*/backup/*",
+                "arn:aws:dynamodb::*:global-table/*"
+            ]
+        }
+    ]
+}
+```
+
+26. Click on "Review Policy".
+27. Under "Name", enter "Access"
+28. Click on "Create Policy".
+
+#### Create data_download
+1. In the AWS Lambda functions overview, click on "Create function".
+2. Under "Function name", enter "data_download".
+3. Under "Runtime", select "Node.js 10.x".
+4. Click on "Create function".
+5. In the code editor under "Function code", copy & paste the contents of "data_download/index.js".
+(If you don't see an editor, select "Edit code inline" under "Code entry type".)
+6. Under "Designer", click on "Add trigger".
+7. Select "API Gateway".
+8. Under "API", select "lambda-api".
+10. Under "Security", select "Open".
+9. Click on "Add".
+12. You should now be back to the configuration tab for the "data_download" lambda. Under "Designer", click on "Layers".
+13. Click on "Add a Layer".
+14. Under "Name", select "jszip".
+15. Under "Version", select the highest version (there should only be a version 1).
+16. Click on "Add".
+17. Repeat the last four steps for the layers "node-rsa", "access", "encryption" and "odv_converter".
+18. Under "Designer", click on "data_download".
+19. Scroll down to "Basic settings" and click "Edit".
+20. Set "Timeout" to 30 seconds.
+21. Click on "save".
+22. Under "Execution Role", click on "View the role [...] on the IAM console."
+23. Click on "Add inline policy".
+25. Switch to the "JSON" tab and enter the following
+(replace {FitnessData ARN} and {UserData ARN} with
+the Amazon Resource Names (ARNs) of the FitnessData and UserData tables):
+
+```{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:DescribeReservedCapacityOfferings",
+                "dynamodb:ListGlobalTables",
+                "dynamodb:ListTables",
+                "dynamodb:DescribeReservedCapacity",
+                "dynamodb:ListBackups",
+                "dynamodb:PurchaseReservedCapacityOfferings",
+                "dynamodb:DescribeLimits",
+                "dynamodb:ListStreams"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "VisualEditor1",
+            "Effect": "Allow",
+            "Action": "dynamodb:*",
+            "Resource": [
+                "{FitnessData ARN}",
+                "{UserData ARN}",
+                "arn:aws:dynamodb:*:*:table/*/index/*",
+                "arn:aws:dynamodb:*:*:table/*/stream/*",
+                "arn:aws:dynamodb:*:*:table/*/backup/*",
+                "arn:aws:dynamodb::*:global-table/*"
+            ]
+        }
+    ]
+}
+```
+
+26. Click on "Review Policy".
+27. Under "Name", enter "Access"
+28. Click on "Create Policy".
+
+#### Create password_reset
+1. In the AWS Lambda functions overview, click on "Create function".
+2. Under "Function name", enter "password_reset".
+3. Under "Runtime", select "Node.js 10.x".
+4. Click on "Create function".
+5. In the code editor under "Function code", copy & paste the contents of "password_reset/index.js".
+(If you don't see an editor, select "Edit code inline" under "Code entry type".)
+6. Under "Designer", click on "Add trigger".
+7. Select "API Gateway".
+8. Under "API", select "lambda-api".
+10. Under "Security", select "Open".
+9. Click on "Add".
+12. You should now be back to the configuration tab for the "password_reset" lambda. Under "Designer", click on "Layers".
+13. Click on "Add a Layer".
+14. Under "Name", select "access".
+15. Under "Version", select the highest version (there should only be a version 1).
+16. Click on "Add".
+18. Under "Designer", click on "password_reset".
+19. Scroll down to "Basic settings" and click "Edit".
+20. Set "Timeout" to 30 seconds.
+21. Click on "save".
+22. Under "Execution Role", click on "View the role [...] on the IAM console."
+23. Click on "Add inline policy".
+25. Switch to the "JSON" tab and enter the following
+(replace {UserData ARN} with
+the Amazon Resource Names (ARNs) of the UserData table):
+
+```{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:DescribeReservedCapacityOfferings",
+                "dynamodb:ListGlobalTables",
+                "dynamodb:ListTables",
+                "dynamodb:DescribeReservedCapacity",
+                "dynamodb:ListBackups",
+                "dynamodb:PurchaseReservedCapacityOfferings",
+                "dynamodb:DescribeLimits",
+                "dynamodb:ListStreams"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "VisualEditor1",
+            "Effect": "Allow",
+            "Action": "dynamodb:*",
+            "Resource": [
+                "{UserData ARN}",
+                "arn:aws:dynamodb:*:*:table/*/index/*",
+                "arn:aws:dynamodb:*:*:table/*/stream/*",
+                "arn:aws:dynamodb:*:*:table/*/backup/*",
+                "arn:aws:dynamodb::*:global-table/*"
+            ]
+        }
+    ]
+}
+```
+
+26. Click on "Review Policy".
+27. Under "Name", enter "Access"
+28. Click on "Create Policy".
+
+#### Create google_registration
+1. In the AWS Lambda functions overview, click on "Create function".
+2. Under "Function name", enter "google_registration".
+3. Under "Runtime", select "Node.js 10.x".
+4. Click on "Create function".
+5. In the code editor under "Function code", copy & paste the contents of "google_registration/index.js".
+(If you don't see an editor, select "Edit code inline" under "Code entry type".)
+6. Under "Designer", click on "Add trigger".
+7. Select "API Gateway".
+8. Under "API", select "lambda-api".
+10. Under "Security", select "Open".
+9. Click on "Add".
+12. You should now be back to the configuration tab for the "google_registration" lambda. Under "Designer", click on "Layers".
+13. Click on "Add a Layer".
+14. Under "Name", select "google_access".
+15. Under "Version", select the highest version (there should only be a version 1).
+16. Click on "Add".
+17. Repeat the last four steps for the layer "googleapis".
+18. Under "Designer", click on "google_registration".
+19. Scroll down to "Basic settings" and click "Edit".
+20. Set "Timeout" to 30 seconds.
+21. Click on "save".
+22. Under "Execution Role", click on "View the role [...] on the IAM console."
+23. Click on "Add inline policy".
+25. Switch to the "JSON" tab and enter the following
+(replace {UserData ARN} with
+the Amazon Resource Names (ARNs) of the UserData table):
+
+```{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:DescribeReservedCapacityOfferings",
+                "dynamodb:ListGlobalTables",
+                "dynamodb:ListTables",
+                "dynamodb:DescribeReservedCapacity",
+                "dynamodb:ListBackups",
+                "dynamodb:PurchaseReservedCapacityOfferings",
+                "dynamodb:DescribeLimits",
+                "dynamodb:ListStreams"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "VisualEditor1",
+            "Effect": "Allow",
+            "Action": "dynamodb:*",
+            "Resource": [
+                "{UserData ARN}",
+                "arn:aws:dynamodb:*:*:table/*/index/*",
+                "arn:aws:dynamodb:*:*:table/*/stream/*",
+                "arn:aws:dynamodb:*:*:table/*/backup/*",
+                "arn:aws:dynamodb::*:global-table/*"
+            ]
+        }
+    ]
+}
+```
+
+26. Click on "Review Policy".
+27. Under "Name", enter "Access"
+28. Click on "Create Policy".
 
 ***
 
@@ -68,6 +488,7 @@ In case you are going to host the website without using composer, skip steps 4 a
 8. Restart the webserver
 
 Now you need to change the values in the config.php in /var/www:
+
 * $secret: the app_secret from your access.json
 * $start_oauth_link: the link to the API of your start_oauth function
 * $password_reset_link: the link to the API of your password_reset function
