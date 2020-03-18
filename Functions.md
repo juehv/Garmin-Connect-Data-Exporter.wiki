@@ -76,7 +76,7 @@ The data_download function uses the following libraries:
 
 The function starts with reading in and the e-mail address and password hash received from the website and the access.json. After validating the authorization secret, the User Access Token and userId belonging to the e-mail address are read from the database. Using the userId, the database is scanned for all relevant fitness data entries. In case no userId was found, the User Access Token is used instead.
 
-After decrypting the fitness data, calling the odv_converter with the decrypted data and type the found entries are converted to ODV and then all appended to a string. In the end the string gets encrypted asymmetrically using the [node-rsa](https://www.npmjs.com/package/node-rsa) library and returned to the website, which decrypts it, builds it into a .json file and hands it to the user as a download.
+After decrypting the fitness data, calling the odv_converter with the decrypted data and type the found entries are converted to ODV and then all appended to a string. In the end the string gets encrypted asymmetrically using the [node-rsa](https://www.npmjs.com/package/node-rsa) library and returned to the website, which decrypts it, filters redundant data by calling the "duplicateFilter"-function, builds the filtered data into a .json file and hands it to the user as a download.
 
 ***
 
