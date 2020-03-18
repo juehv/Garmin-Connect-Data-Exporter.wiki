@@ -74,7 +74,7 @@ The data_download function uses the following libraries:
 * [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
 * [node-rsa](https://www.npmjs.com/package/node-rsa)
 
-The function starts with reading in and the e-mail address and password hash received from the website and the access.json. After validating the authorization secret, the User Access Token and userId belonging to the e-mail address are read from the database. Using the userId, the database is scanned for all relevant fitness data entries. In case no userId was found, the User Access Token is used instead.
+The function starts with reading in the e-mail address and password hash received from the website and the access.json. After validating the authorization secret, the User Access Token and userId belonging to the e-mail address are read from the database. Using the userId, the database is scanned for all relevant fitness data entries. In case no userId was found, the User Access Token is used instead.
 
 After decrypting the fitness data, calling the odv_converter with the decrypted data and type the found entries are converted to ODV and then all appended to a string. In the end the string gets encrypted asymmetrically using the [node-rsa](https://www.npmjs.com/package/node-rsa) library and returned to the website, which decrypts it, filters redundant data by calling the "duplicateFilter"-function, builds the filtered data into a .json file and hands it to the user as a download.
 
@@ -96,3 +96,17 @@ The function starts with reading in the access.json. Depending on the amount of 
 In case a request should be created, the authorization secret is validated, the parameters from the website are read in and the user’s database entry belonging to the received e-mail address is updated, adding the current timestamp and the received random value. Depending on the success of the update, “error” or “success” is sent back to the website.
 
 In case a password should be changed, the authorization secret is validated, the parameters from the website are read in and the needed timestamp and random value are read from the database. If the timestamp is too old, an error message is sent to the website. If not, the new password hash, which was received from the website, is used to overwrite the old password hash stored in the database.
+
+***
+
+#### Deleting user account
+The delete account function uses the following libraries:
+* [fs](https://nodejs.org/api/fs.html)
+* [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
+
+The function starts with reading in the e-mail address and password hash received from the website and the access.json. 
+To delete every data of a specific user we need to check every dynamoDB table for those specific user datas. Since the request token are immediately deleted after requesting for a UAT, we can ignore the "RequestToken"-table. 
+
+To delete a tables content we need the Primary partition key and possibly also the Primary sort key of every table. The Primary partions keys for the tables "FitnessData" and "UserAccessTokens" are saved in the table "UserData", which we can access using the e-mail, which we saved in a parameter in the previous step. The Primary partions key for the table "GoogleData" is also the e-mail address of the specified user.
+
+Since the tables "FitnessData" and "GoogleData" contain multiple datas of the user, we use the functions "onQueryFitness" and "onQueryGoogle" to iterate through the tables and deleting every existing data of the user.
