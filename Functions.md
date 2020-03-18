@@ -99,6 +99,16 @@ In case a password should be changed, the authorization secret is validated, the
 
 ***
 
+#### Registrating Google Fit
+The google_registration function uses the following libraries:
+* [googleapis](https://github.com/googleapis/google-api-nodejs-client)
+* [fs](https://nodejs.org/api/fs.html)
+* [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
+
+The function starts with reading the access.json. TODO!!!
+
+***
+
 #### Deleting user account
 The delete account function uses the following libraries:
 * [fs](https://nodejs.org/api/fs.html)
