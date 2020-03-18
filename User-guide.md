@@ -58,4 +58,4 @@ If you want to delete your DiaConvert account you can head to the "Deleting an a
 
 This will trigger a Pop-Up, which will ask you one last time if you really want to delete your data. If you still want to continue the deltion process click on the red button on the right side. Otherwise click on the blue button on the left side to cancel the process.
 
-#### Attention!!! Deleted data can not be restored. Your synchronized Garmin Connect and Google Fit data will be lost forever!
+**Attention!!! Deleted data can not be restored. Your synchronized Garmin Connect and Google Fit data will be lost forever!**
