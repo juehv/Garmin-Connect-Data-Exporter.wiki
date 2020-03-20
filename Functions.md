@@ -137,6 +137,11 @@ After decrypting the fitness data, calling the google_odv_converter with the dec
 
 ***
 
+#### Converting Google fitness data to the OpenDiabetesVault format
+The google_odv_converter.js function receives fitness data as a JSON object. Depending on the type, different values are read from the JSON object, which are used to create one or more vault entries. Afterwards every redundant data is filtered and we use the left data to create a JSON object, which will be turned into a string and returned. 
+
+***
+
 #### Deleting user account
 The delete_account function uses the following libraries:
 * [fs](https://nodejs.org/api/fs.html)
