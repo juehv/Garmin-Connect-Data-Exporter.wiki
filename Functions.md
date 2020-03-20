@@ -105,7 +105,11 @@ The google_registration function uses the following libraries:
 * [fs](https://nodejs.org/api/fs.html)
 * [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
 
-The function starts with reading the access.json. TODO!!!
+The function starts with reading the access.json. We use the id and secret to initiate the oauth process. This will provide an object with the access token and  refresh token, which we will store in a database. To assure the safetly of the data we will store the data under a random value. 
+
+Then it checks, how many attributes were received from the website, in order to distinguish a new user registration from an existing user reconnecting his account. In case the user wants to create a new account, the function checks, if the given e-mail address is already registered in the database or not. If not, it creates a new entry in our database by using the google token, which we saved in our database in the previous step.
+
+In case the user wants to reconnect his existing account, the function validates the given password hash for the given e-mail address using the database. If the password hash is correct it creates Google_token and GoogleTimestamp as additional values for the already existing user account in our database by using the google token, which we saved in our database in one of our previous steps.
 
 ***
 
