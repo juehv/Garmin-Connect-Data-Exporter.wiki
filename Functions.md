@@ -113,8 +113,32 @@ In case the user wants to reconnect his existing account, the function validates
 
 ***
 
+#### Synchronizing Google data
+The google_data_sync function uses the following libraries:
+* [googleapis](https://github.com/googleapis/google-api-nodejs-client)
+* [fs](https://nodejs.org/api/fs.html)
+* [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
+
+The function starts with reading in the e-mail address and password hash received from the website and the access.json. We check if the email is already registered and also if it is connected to Google. After authorizing the user we can ask for the fitness data of the specified user and sychronize it by encryting it and saving the data in our database for further use.
+
+***
+
+#### Preparing Google fitness data for download
+The google_download function uses the following libraries:
+* [fs](https://nodejs.org/api/fs.html)
+* [node-rsa](https://www.npmjs.com/package/node-rsa)
+* [buffer](https://nodejs.org/api/buffer.html)
+* [crypto](https://nodejs.org/api/crypto.html)
+* [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
+
+The function starts with reading in the e-mail address and password hash received from the website and the access.json. After validating the authorization secret, the email is used to scan the database for all relevant fitness data entries. 
+
+After decrypting the fitness data, calling the google_odv_converter with the decrypted data and type the found entries are converted to ODV and then all appended to a string. In the end the string gets encrypted asymmetrically using the node-rsa library and returned to the website, which decrypts it and builds the filtered data into a .json file and hands it to the user as a download.
+
+***
+
 #### Deleting user account
-The delete account function uses the following libraries:
+The delete_account function uses the following libraries:
 * [fs](https://nodejs.org/api/fs.html)
 * [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
 
