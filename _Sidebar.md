@@ -29,4 +29,8 @@
   * [Preparing fitness data for download (data_download/index.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#preparing-fitness-data-for-download)
   * [Converting fitness data to the OpenDiabetesVault format (odv_converter.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#converting-fitness-data-to-the-OpenDiabetesVault-format)
   * [Resetting user passwords (password_reset/index.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#resetting-user-passwords)
+  * [Registrating Google Fit(google_registration.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#registrating-google-fit)
+  * [Synchronizing Google data(google_data_sync.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#synchronizing-google-data)
+  * [Preparing Google fitness data for download(google_download.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#preparing-google-fitness-data-for-download)
+  * [Converting Google fitness data to the OpenDiabetesVault format(google_odv_converter)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#converting-google-fitness-data-to-the-opendiabetesvault-format)
   * [Deleting user data (delete_account/index.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#deleting-user-account)
