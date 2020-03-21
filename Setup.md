@@ -471,6 +471,201 @@ the Amazon Resource Names (ARNs) of the UserData table):
 27. Under "Name", enter "Access"
 28. Click on "Create Policy".
 
+#### Create google_data_sync
+1. In the AWS Lambda functions overview, click on "Create function".
+2. Under "Function name", enter "google_data_sync".
+3. Under "Runtime", select "Node.js 10.x".
+4. Click on "Create function".
+5. In the code editor under "Function code", copy & paste the contents of "google_data_sync/index.js".
+(If you don't see an editor, select "Edit code inline" under "Code entry type".)
+6. Under "Designer", click on "Add trigger".
+7. Select "API Gateway".
+8. Under "API", select "lambda-api".
+10. Under "Security", select "Open".
+9. Click on "Add".
+12. You should now be back to the configuration tab for the "google_data_sync" lambda. Under "Designer", click on "Layers".
+13. Click on "Add a Layer".
+14. Under "Name", select "access".
+15. Under "Version", select the highest version (there should only be a version 1).
+16. Click on "Add".
+18. Under "Designer", click on "data_download_sync".
+19. Scroll down to "Basic settings" and click "Edit".
+20. Set "Timeout" to 30 seconds.
+21. Click on "save".
+22. Under "Execution Role", click on "View the role [...] on the IAM console."
+23. Click on "Add inline policy".
+25. Switch to the "JSON" tab and enter the following
+(replace {UserData ARN} with
+the Amazon Resource Names (ARNs) of the UserData table):
+
+```{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:DescribeReservedCapacityOfferings",
+                "dynamodb:ListGlobalTables",
+                "dynamodb:ListTables",
+                "dynamodb:DescribeReservedCapacity",
+                "dynamodb:ListBackups",
+                "dynamodb:PurchaseReservedCapacityOfferings",
+                "dynamodb:DescribeLimits",
+                "dynamodb:ListStreams"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "VisualEditor1",
+            "Effect": "Allow",
+            "Action": "dynamodb:*",
+            "Resource": [
+                "{UserData ARN}",
+                "arn:aws:dynamodb:*:*:table/*/index/*",
+                "arn:aws:dynamodb:*:*:table/*/stream/*",
+                "arn:aws:dynamodb:*:*:table/*/backup/*",
+                "arn:aws:dynamodb::*:global-table/*"
+            ]
+        }
+    ]
+}
+```
+
+26. Click on "Review Policy".
+27. Under "Name", enter "Access"
+28. Click on "Create Policy".
+
+#### Create google_download
+1. In the AWS Lambda functions overview, click on "Create function".
+2. Under "Function name", enter "google_download".
+3. Under "Runtime", select "Node.js 10.x".
+4. Click on "Create function".
+5. In the code editor under "Function code", copy & paste the contents of "google_download/index.js".
+(If you don't see an editor, select "Edit code inline" under "Code entry type".)
+6. Under "Designer", click on "Add trigger".
+7. Select "API Gateway".
+8. Under "API", select "lambda-api".
+10. Under "Security", select "Open".
+9. Click on "Add".
+12. You should now be back to the configuration tab for the "google_download" lambda. Under "Designer", click on "Layers".
+13. Click on "Add a Layer".
+14. Under "Name", select "access".
+15. Under "Version", select the highest version (there should only be a version 1).
+16. Click on "Add".
+18. Under "Designer", click on "google_download".
+19. Scroll down to "Basic settings" and click "Edit".
+20. Set "Timeout" to 30 seconds.
+21. Click on "save".
+22. Under "Execution Role", click on "View the role [...] on the IAM console."
+23. Click on "Add inline policy".
+25. Switch to the "JSON" tab and enter the following
+(replace {UserData ARN} with
+the Amazon Resource Names (ARNs) of the UserData table):
+
+```{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:DescribeReservedCapacityOfferings",
+                "dynamodb:ListGlobalTables",
+                "dynamodb:ListTables",
+                "dynamodb:DescribeReservedCapacity",
+                "dynamodb:ListBackups",
+                "dynamodb:PurchaseReservedCapacityOfferings",
+                "dynamodb:DescribeLimits",
+                "dynamodb:ListStreams"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "VisualEditor1",
+            "Effect": "Allow",
+            "Action": "dynamodb:*",
+            "Resource": [
+                "{UserData ARN}",
+                "arn:aws:dynamodb:*:*:table/*/index/*",
+                "arn:aws:dynamodb:*:*:table/*/stream/*",
+                "arn:aws:dynamodb:*:*:table/*/backup/*",
+                "arn:aws:dynamodb::*:global-table/*"
+            ]
+        }
+    ]
+}
+```
+
+26. Click on "Review Policy".
+27. Under "Name", enter "Access"
+28. Click on "Create Policy".
+
+#### Create delete_account
+1. In the AWS Lambda functions overview, click on "Create function".
+2. Under "Function name", enter "delete_account".
+3. Under "Runtime", select "Node.js 10.x".
+4. Click on "Create function".
+5. In the code editor under "Function code", copy & paste the contents of "delete_account/index.js".
+(If you don't see an editor, select "Edit code inline" under "Code entry type".)
+6. Under "Designer", click on "Add trigger".
+7. Select "API Gateway".
+8. Under "API", select "lambda-api".
+10. Under "Security", select "Open".
+9. Click on "Add".
+12. You should now be back to the configuration tab for the "delete_account" lambda. Under "Designer", click on "Layers".
+13. Click on "Add a Layer".
+14. Under "Name", select "access".
+15. Under "Version", select the highest version (there should only be a version 1).
+16. Click on "Add".
+18. Under "Designer", click on "delete_account".
+19. Scroll down to "Basic settings" and click "Edit".
+20. Set "Timeout" to 30 seconds.
+21. Click on "save".
+22. Under "Execution Role", click on "View the role [...] on the IAM console."
+23. Click on "Add inline policy".
+25. Switch to the "JSON" tab and enter the following
+(replace {UserData ARN} with
+the Amazon Resource Names (ARNs) of the UserData table):
+
+```{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:DescribeReservedCapacityOfferings",
+                "dynamodb:ListGlobalTables",
+                "dynamodb:ListTables",
+                "dynamodb:DescribeReservedCapacity",
+                "dynamodb:ListBackups",
+                "dynamodb:PurchaseReservedCapacityOfferings",
+                "dynamodb:DescribeLimits",
+                "dynamodb:ListStreams"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "VisualEditor1",
+            "Effect": "Allow",
+            "Action": "dynamodb:*",
+            "Resource": [
+                "{UserData ARN}",
+                "arn:aws:dynamodb:*:*:table/*/index/*",
+                "arn:aws:dynamodb:*:*:table/*/stream/*",
+                "arn:aws:dynamodb:*:*:table/*/backup/*",
+                "arn:aws:dynamodb::*:global-table/*"
+            ]
+        }
+    ]
+}
+```
+
+26. Click on "Review Policy".
+27. Under "Name", enter "Access"
+28. Click on "Create Policy".
+
 ***
 
 ### Website setup
