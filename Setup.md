@@ -49,6 +49,11 @@ Click on "Services" in the navbar at the top and select "DynamoDB" or click [her
 16. Click on "Create table".
 17. Enter "UserData" for the table name and "Mail" for the partition key.
 18. Click "Create".
+19. Click on "Create table".
+20. Enter "GoogleData" for the table name and "Mail" for the partition key.
+8. Check "Add sort key" and enter "ExportTime".
+21. Click "Create".
+
 
 After that, proceed to setting up the different Lambda functions.
 
@@ -496,8 +501,8 @@ the Amazon Resource Names (ARNs) of the UserData table):
 21. Under "Execution Role", click on "View the role [...] on the IAM console."
 22. Click on "Add inline policy".
 23. Switch to the "JSON" tab and enter the following
-(replace {UserData ARN} with
-the Amazon Resource Names (ARNs) of the UserData table):
+(replace {GoogleData ARN} with
+the Amazon Resource Names (ARNs) of the GoogleData table):
 
 ```{
     "Version": "2012-10-17",
@@ -522,7 +527,8 @@ the Amazon Resource Names (ARNs) of the UserData table):
             "Effect": "Allow",
             "Action": "dynamodb:*",
             "Resource": [
-                "{UserData ARN}",
+                "{GoogleData ARN}",
+                "dynamodb:ListContributorInsights",
                 "arn:aws:dynamodb:*:*:table/*/index/*",
                 "arn:aws:dynamodb:*:*:table/*/stream/*",
                 "arn:aws:dynamodb:*:*:table/*/backup/*",
@@ -562,8 +568,8 @@ the Amazon Resource Names (ARNs) of the UserData table):
 21. Under "Execution Role", click on "View the role [...] on the IAM console."
 22. Click on "Add inline policy".
 23. Switch to the "JSON" tab and enter the following
-(replace {UserData ARN} with
-the Amazon Resource Names (ARNs) of the UserData table):
+(replace {GoogleData ARN} with
+the Amazon Resource Names (ARNs) of the GoogleData table):
 
 ```{
     "Version": "2012-10-17",
@@ -572,6 +578,7 @@ the Amazon Resource Names (ARNs) of the UserData table):
             "Sid": "VisualEditor0",
             "Effect": "Allow",
             "Action": [
+                "dynamodb:ListContributorInsights",
                 "dynamodb:DescribeReservedCapacityOfferings",
                 "dynamodb:ListGlobalTables",
                 "dynamodb:ListTables",
@@ -588,7 +595,7 @@ the Amazon Resource Names (ARNs) of the UserData table):
             "Effect": "Allow",
             "Action": "dynamodb:*",
             "Resource": [
-                "{UserData ARN}",
+                "{GoogleData ARN}",
                 "arn:aws:dynamodb:*:*:table/*/index/*",
                 "arn:aws:dynamodb:*:*:table/*/stream/*",
                 "arn:aws:dynamodb:*:*:table/*/backup/*",
@@ -626,9 +633,7 @@ the Amazon Resource Names (ARNs) of the UserData table):
 19. Click on "save".
 20. Under "Execution Role", click on "View the role [...] on the IAM console."
 21. Click on "Add inline policy".
-22. Switch to the "JSON" tab and enter the following
-(replace {UserData ARN} with
-the Amazon Resource Names (ARNs) of the UserData table):
+22. Switch to the "JSON" tab and enter the following:
 
 ```{
     "Version": "2012-10-17",
@@ -636,29 +641,8 @@ the Amazon Resource Names (ARNs) of the UserData table):
         {
             "Sid": "VisualEditor0",
             "Effect": "Allow",
-            "Action": [
-                "dynamodb:DescribeReservedCapacityOfferings",
-                "dynamodb:ListGlobalTables",
-                "dynamodb:ListTables",
-                "dynamodb:DescribeReservedCapacity",
-                "dynamodb:ListBackups",
-                "dynamodb:PurchaseReservedCapacityOfferings",
-                "dynamodb:DescribeLimits",
-                "dynamodb:ListStreams"
-            ],
-            "Resource": "*"
-        },
-        {
-            "Sid": "VisualEditor1",
-            "Effect": "Allow",
             "Action": "dynamodb:*",
-            "Resource": [
-                "{UserData ARN}",
-                "arn:aws:dynamodb:*:*:table/*/index/*",
-                "arn:aws:dynamodb:*:*:table/*/stream/*",
-                "arn:aws:dynamodb:*:*:table/*/backup/*",
-                "arn:aws:dynamodb::*:global-table/*"
-            ]
+            "Resource": "*"
         }
     ]
 }
