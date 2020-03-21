@@ -147,21 +147,21 @@ the Amazon Resource Names (ARNs) of the RequestToken, UserAccessTokens and UserD
 6. Under "Designer", click on "Add trigger".
 7. Select "API Gateway".
 8. Under "API", select "lambda-api".
-10. Under "Security", select "Open".
-9. Click on "Add".
-12. You should now be back to the configuration tab for the "callback" lambda. Under "Designer", click on "Layers".
-13. Click on "Add a Layer".
-14. Under "Name", select "oauth".
-15. Under "Version", select the highest version (there should only be a version 1).
-16. Click on "Add".
-17. Repeat the last four steps for the layers "request", "access" and "encryption".
-18. Under "Designer", click on "callback".
-19. Scroll down to "Basic settings" and click "Edit".
-20. Set "Timeout" to 30 seconds.
-21. Click on "save".
-22. Under "Execution Role", click on "View the role [...] on the IAM console."
-23. Click on "Add inline policy".
-25. Switch to the "JSON" tab and enter the following
+9. Under "Security", select "Open".
+10. Click on "Add".
+11. You should now be back to the configuration tab for the "callback" lambda. Under "Designer", click on "Layers".
+12. Click on "Add a Layer".
+13. Under "Name", select "oauth".
+14. Under "Version", select the highest version (there should only be a version 1).
+15. Click on "Add".
+16. Repeat the last four steps for the layers "request", "access" and "encryption".
+17. Under "Designer", click on "callback".
+18. Scroll down to "Basic settings" and click "Edit".
+19. Set "Timeout" to 30 seconds.
+20. Click on "save".
+21. Under "Execution Role", click on "View the role [...] on the IAM console."
+22. Click on "Add inline policy".
+23. Switch to the "JSON" tab and enter the following
 (replace {RequestToken ARN}, {UserAccessTokens ARN} and {UserData ARN} with
 the Amazon Resource Names (ARNs) of the RequestToken, UserAccessTokens and UserData tables):
 
@@ -201,9 +201,9 @@ the Amazon Resource Names (ARNs) of the RequestToken, UserAccessTokens and UserD
 }
 ```
 
-26. Click on "Review Policy".
-27. Under "Name", enter "Access"
-28. Click on "Create Policy".
+24. Click on "Review Policy".
+25. Under "Name", enter "Access"
+26. Click on "Create Policy".
 
 #### Create ping
 1. In the AWS Lambda functions overview, click on "Create function".
@@ -215,21 +215,21 @@ the Amazon Resource Names (ARNs) of the RequestToken, UserAccessTokens and UserD
 6. Under "Designer", click on "Add trigger".
 7. Select "API Gateway".
 8. Under "API", select "lambda-api".
-10. Under "Security", select "Open".
-9. Click on "Add".
-12. You should now be back to the configuration tab for the "ping" lambda. Under "Designer", click on "Layers".
-13. Click on "Add a Layer".
-14. Under "Name", select "oauth".
-15. Under "Version", select the highest version (there should only be a version 1).
-16. Click on "Add".
-17. Repeat the last four steps for the layers "request", "access" and "encryption".
-18. Under "Designer", click on "ping".
-19. Scroll down to "Basic settings" and click "Edit".
-20. Set "Timeout" to 30 seconds.
-21. Click on "save".
-22. Under "Execution Role", click on "View the role [...] on the IAM console."
-23. Click on "Add inline policy".
-25. Switch to the "JSON" tab and enter the following
+9. Under "Security", select "Open".
+10. Click on "Add".
+11. You should now be back to the configuration tab for the "ping" lambda. Under "Designer", click on "Layers".
+12. Click on "Add a Layer".
+13. Under "Name", select "oauth".
+14. Under "Version", select the highest version (there should only be a version 1).
+15. Click on "Add".
+16. Repeat the last four steps for the layers "request", "access" and "encryption".
+17. Under "Designer", click on "ping".
+18. Scroll down to "Basic settings" and click "Edit".
+19. Set "Timeout" to 30 seconds.
+20. Click on "save".
+21. Under "Execution Role", click on "View the role [...] on the IAM console."
+22. Click on "Add inline policy".
+23. Switch to the "JSON" tab and enter the following
 (replace {FitnessData ARN}, {UserAccessTokens ARN} and {UserData ARN} with
 the Amazon Resource Names (ARNs) of the FitnessData, UserAccessTokens and UserData tables):
 
@@ -269,9 +269,9 @@ the Amazon Resource Names (ARNs) of the FitnessData, UserAccessTokens and UserDa
 }
 ```
 
-26. Click on "Review Policy".
-27. Under "Name", enter "Access"
-28. Click on "Create Policy".
+24. Click on "Review Policy".
+25. Under "Name", enter "Access"
+26. Click on "Create Policy".
 
 #### Create data_download
 1. In the AWS Lambda functions overview, click on "Create function".
@@ -283,21 +283,21 @@ the Amazon Resource Names (ARNs) of the FitnessData, UserAccessTokens and UserDa
 6. Under "Designer", click on "Add trigger".
 7. Select "API Gateway".
 8. Under "API", select "lambda-api".
-10. Under "Security", select "Open".
-9. Click on "Add".
-12. You should now be back to the configuration tab for the "data_download" lambda. Under "Designer", click on "Layers".
-13. Click on "Add a Layer".
-14. Under "Name", select "jszip".
-15. Under "Version", select the highest version (there should only be a version 1).
-16. Click on "Add".
-17. Repeat the last four steps for the layers "node-rsa", "access", "encryption" and "odv_converter".
-18. Under "Designer", click on "data_download".
-19. Scroll down to "Basic settings" and click "Edit".
-20. Set "Timeout" to 30 seconds.
-21. Click on "save".
-22. Under "Execution Role", click on "View the role [...] on the IAM console."
-23. Click on "Add inline policy".
-25. Switch to the "JSON" tab and enter the following
+9. Under "Security", select "Open".
+10. Click on "Add".
+11. You should now be back to the configuration tab for the "data_download" lambda. Under "Designer", click on "Layers".
+12. Click on "Add a Layer".
+13. Under "Name", select "jszip".
+14. Under "Version", select the highest version (there should only be a version 1).
+15. Click on "Add".
+16. Repeat the last four steps for the layers "node-rsa", "access", "encryption" and "odv_converter".
+17. Under "Designer", click on "data_download".
+18. Scroll down to "Basic settings" and click "Edit".
+19. Set "Timeout" to 30 seconds.
+20. Click on "save".
+21. Under "Execution Role", click on "View the role [...] on the IAM console."
+22. Click on "Add inline policy".
+23. Switch to the "JSON" tab and enter the following
 (replace {FitnessData ARN} and {UserData ARN} with
 the Amazon Resource Names (ARNs) of the FitnessData and UserData tables):
 
@@ -336,9 +336,9 @@ the Amazon Resource Names (ARNs) of the FitnessData and UserData tables):
 }
 ```
 
-26. Click on "Review Policy".
-27. Under "Name", enter "Access"
-28. Click on "Create Policy".
+24. Click on "Review Policy".
+25. Under "Name", enter "Access"
+26. Click on "Create Policy".
 
 #### Create password_reset
 1. In the AWS Lambda functions overview, click on "Create function".
@@ -350,20 +350,20 @@ the Amazon Resource Names (ARNs) of the FitnessData and UserData tables):
 6. Under "Designer", click on "Add trigger".
 7. Select "API Gateway".
 8. Under "API", select "lambda-api".
-10. Under "Security", select "Open".
-9. Click on "Add".
-12. You should now be back to the configuration tab for the "password_reset" lambda. Under "Designer", click on "Layers".
-13. Click on "Add a Layer".
-14. Under "Name", select "access".
-15. Under "Version", select the highest version (there should only be a version 1).
-16. Click on "Add".
-18. Under "Designer", click on "password_reset".
-19. Scroll down to "Basic settings" and click "Edit".
-20. Set "Timeout" to 30 seconds.
-21. Click on "save".
-22. Under "Execution Role", click on "View the role [...] on the IAM console."
-23. Click on "Add inline policy".
-25. Switch to the "JSON" tab and enter the following
+9. Under "Security", select "Open".
+10. Click on "Add".
+11. You should now be back to the configuration tab for the "password_reset" lambda. Under "Designer", click on "Layers".
+12. Click on "Add a Layer".
+13. Under "Name", select "access".
+14. Under "Version", select the highest version (there should only be a version 1).
+15. Click on "Add".
+16. Under "Designer", click on "password_reset".
+17. Scroll down to "Basic settings" and click "Edit".
+18. Set "Timeout" to 30 seconds.
+19. Click on "save".
+20. Under "Execution Role", click on "View the role [...] on the IAM console."
+21. Click on "Add inline policy".
+22. Switch to the "JSON" tab and enter the following
 (replace {UserData ARN} with
 the Amazon Resource Names (ARNs) of the UserData table):
 
@@ -401,9 +401,9 @@ the Amazon Resource Names (ARNs) of the UserData table):
 }
 ```
 
-26. Click on "Review Policy".
-27. Under "Name", enter "Access"
-28. Click on "Create Policy".
+23. Click on "Review Policy".
+24. Under "Name", enter "Access"
+25. Click on "Create Policy".
 
 #### Create google_registration
 1. In the AWS Lambda functions overview, click on "Create function".
@@ -415,21 +415,21 @@ the Amazon Resource Names (ARNs) of the UserData table):
 6. Under "Designer", click on "Add trigger".
 7. Select "API Gateway".
 8. Under "API", select "lambda-api".
-10. Under "Security", select "Open".
-9. Click on "Add".
-12. You should now be back to the configuration tab for the "google_registration" lambda. Under "Designer", click on "Layers".
-13. Click on "Add a Layer".
-14. Under "Name", select "google_access".
-15. Under "Version", select the highest version (there should only be a version 1).
-16. Click on "Add".
-17. Repeat the last four steps for the layer "googleapis".
-18. Under "Designer", click on "google_registration".
-19. Scroll down to "Basic settings" and click "Edit".
-20. Set "Timeout" to 30 seconds.
-21. Click on "save".
-22. Under "Execution Role", click on "View the role [...] on the IAM console."
-23. Click on "Add inline policy".
-25. Switch to the "JSON" tab and enter the following
+9. Under "Security", select "Open".
+10. Click on "Add".
+11. You should now be back to the configuration tab for the "google_registration" lambda. Under "Designer", click on "Layers".
+12. Click on "Add a Layer".
+13. Under "Name", select "google_access".
+14. Under "Version", select the highest version (there should only be a version 1).
+15. Click on "Add".
+16. Repeat the last four steps for the layer "googleapis".
+17. Under "Designer", click on "google_registration".
+18. Scroll down to "Basic settings" and click "Edit".
+19. Set "Timeout" to 30 seconds.
+20. Click on "save".
+21. Under "Execution Role", click on "View the role [...] on the IAM console."
+22. Click on "Add inline policy".
+23. Switch to the "JSON" tab and enter the following
 (replace {UserData ARN} with
 the Amazon Resource Names (ARNs) of the UserData table):
 
@@ -467,9 +467,9 @@ the Amazon Resource Names (ARNs) of the UserData table):
 }
 ```
 
-26. Click on "Review Policy".
-27. Under "Name", enter "Access"
-28. Click on "Create Policy".
+24. Click on "Review Policy".
+25. Under "Name", enter "Access"
+26. Click on "Create Policy".
 
 #### Create google_data_sync
 1. In the AWS Lambda functions overview, click on "Create function".
@@ -481,20 +481,20 @@ the Amazon Resource Names (ARNs) of the UserData table):
 6. Under "Designer", click on "Add trigger".
 7. Select "API Gateway".
 8. Under "API", select "lambda-api".
-10. Under "Security", select "Open".
-9. Click on "Add".
-12. You should now be back to the configuration tab for the "google_data_sync" lambda. Under "Designer", click on "Layers".
-13. Click on "Add a Layer".
-14. Under "Name", select "access".
-15. Under "Version", select the highest version (there should only be a version 1).
-16. Click on "Add".
-18. Under "Designer", click on "data_download_sync".
-19. Scroll down to "Basic settings" and click "Edit".
-20. Set "Timeout" to 30 seconds.
-21. Click on "save".
-22. Under "Execution Role", click on "View the role [...] on the IAM console."
-23. Click on "Add inline policy".
-25. Switch to the "JSON" tab and enter the following
+9. Under "Security", select "Open".
+10. Click on "Add".
+11. You should now be back to the configuration tab for the "google_data_sync" lambda. Under "Designer", click on "Layers".
+12. Click on "Add a Layer".
+13. Under "Name", select "access".
+14. Under "Version", select the highest version (there should only be a version 1).
+15. Click on "Add".
+16. Under "Designer", click on "data_download_sync".
+17. Scroll down to "Basic settings" and click "Edit".
+18. Set "Timeout" to 30 seconds.
+19. Click on "save".
+20. Under "Execution Role", click on "View the role [...] on the IAM console."
+21. Click on "Add inline policy".
+22. Switch to the "JSON" tab and enter the following
 (replace {UserData ARN} with
 the Amazon Resource Names (ARNs) of the UserData table):
 
@@ -532,9 +532,9 @@ the Amazon Resource Names (ARNs) of the UserData table):
 }
 ```
 
-26. Click on "Review Policy".
-27. Under "Name", enter "Access"
-28. Click on "Create Policy".
+23. Click on "Review Policy".
+24. Under "Name", enter "Access"
+25. Click on "Create Policy".
 
 #### Create google_download
 1. In the AWS Lambda functions overview, click on "Create function".
@@ -546,20 +546,20 @@ the Amazon Resource Names (ARNs) of the UserData table):
 6. Under "Designer", click on "Add trigger".
 7. Select "API Gateway".
 8. Under "API", select "lambda-api".
-10. Under "Security", select "Open".
-9. Click on "Add".
-12. You should now be back to the configuration tab for the "google_download" lambda. Under "Designer", click on "Layers".
-13. Click on "Add a Layer".
-14. Under "Name", select "access".
-15. Under "Version", select the highest version (there should only be a version 1).
-16. Click on "Add".
-18. Under "Designer", click on "google_download".
-19. Scroll down to "Basic settings" and click "Edit".
-20. Set "Timeout" to 30 seconds.
-21. Click on "save".
-22. Under "Execution Role", click on "View the role [...] on the IAM console."
-23. Click on "Add inline policy".
-25. Switch to the "JSON" tab and enter the following
+9. Under "Security", select "Open".
+10. Click on "Add".
+11. You should now be back to the configuration tab for the "google_download" lambda. Under "Designer", click on "Layers".
+12. Click on "Add a Layer".
+13. Under "Name", select "access".
+14. Under "Version", select the highest version (there should only be a version 1).
+15. Click on "Add".
+16. Under "Designer", click on "google_download".
+17. Scroll down to "Basic settings" and click "Edit".
+18. Set "Timeout" to 30 seconds.
+19. Click on "save".
+20. Under "Execution Role", click on "View the role [...] on the IAM console."
+21. Click on "Add inline policy".
+22. Switch to the "JSON" tab and enter the following
 (replace {UserData ARN} with
 the Amazon Resource Names (ARNs) of the UserData table):
 
@@ -597,9 +597,9 @@ the Amazon Resource Names (ARNs) of the UserData table):
 }
 ```
 
-26. Click on "Review Policy".
-27. Under "Name", enter "Access"
-28. Click on "Create Policy".
+23. Click on "Review Policy".
+24. Under "Name", enter "Access"
+25. Click on "Create Policy".
 
 #### Create delete_account
 1. In the AWS Lambda functions overview, click on "Create function".
@@ -611,20 +611,20 @@ the Amazon Resource Names (ARNs) of the UserData table):
 6. Under "Designer", click on "Add trigger".
 7. Select "API Gateway".
 8. Under "API", select "lambda-api".
-10. Under "Security", select "Open".
-9. Click on "Add".
-12. You should now be back to the configuration tab for the "delete_account" lambda. Under "Designer", click on "Layers".
-13. Click on "Add a Layer".
-14. Under "Name", select "access".
-15. Under "Version", select the highest version (there should only be a version 1).
-16. Click on "Add".
-18. Under "Designer", click on "delete_account".
-19. Scroll down to "Basic settings" and click "Edit".
-20. Set "Timeout" to 30 seconds.
-21. Click on "save".
-22. Under "Execution Role", click on "View the role [...] on the IAM console."
-23. Click on "Add inline policy".
-25. Switch to the "JSON" tab and enter the following
+9. Under "Security", select "Open".
+10. Click on "Add".
+11. You should now be back to the configuration tab for the "delete_account" lambda. Under "Designer", click on "Layers".
+12. Click on "Add a Layer".
+13. Under "Name", select "access".
+14. Under "Version", select the highest version (there should only be a version 1).
+15. Click on "Add".
+16. Under "Designer", click on "delete_account".
+17. Scroll down to "Basic settings" and click "Edit".
+18. Set "Timeout" to 30 seconds.
+19. Click on "save".
+20. Under "Execution Role", click on "View the role [...] on the IAM console."
+21. Click on "Add inline policy".
+22. Switch to the "JSON" tab and enter the following
 (replace {UserData ARN} with
 the Amazon Resource Names (ARNs) of the UserData table):
 
@@ -662,9 +662,9 @@ the Amazon Resource Names (ARNs) of the UserData table):
 }
 ```
 
-26. Click on "Review Policy".
-27. Under "Name", enter "Access"
-28. Click on "Create Policy".
+23. Click on "Review Policy".
+24. Under "Name", enter "Access"
+25. Click on "Create Policy".
 
 ***
 
