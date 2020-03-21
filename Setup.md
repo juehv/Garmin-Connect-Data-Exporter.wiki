@@ -485,16 +485,17 @@ the Amazon Resource Names (ARNs) of the UserData table):
 10. Click on "Add".
 11. You should now be back to the configuration tab for the "google_data_sync" lambda. Under "Designer", click on "Layers".
 12. Click on "Add a Layer".
-13. Under "Name", select "access".
+13. Under "Name", select "google_access".
 14. Under "Version", select the highest version (there should only be a version 1).
 15. Click on "Add".
-16. Under "Designer", click on "data_download_sync".
-17. Scroll down to "Basic settings" and click "Edit".
-18. Set "Timeout" to 30 seconds.
-19. Click on "save".
-20. Under "Execution Role", click on "View the role [...] on the IAM console."
-21. Click on "Add inline policy".
-22. Switch to the "JSON" tab and enter the following
+16. Repeat the last four steps for the layers "request", "googleapis" and "encryption".
+17. Under "Designer", click on "data_download_sync".
+18. Scroll down to "Basic settings" and click "Edit".
+19. Set "Timeout" to 30 seconds.
+10. Click on "save".
+21. Under "Execution Role", click on "View the role [...] on the IAM console."
+22. Click on "Add inline policy".
+23. Switch to the "JSON" tab and enter the following
 (replace {UserData ARN} with
 the Amazon Resource Names (ARNs) of the UserData table):
 
@@ -532,9 +533,9 @@ the Amazon Resource Names (ARNs) of the UserData table):
 }
 ```
 
-23. Click on "Review Policy".
-24. Under "Name", enter "Access"
-25. Click on "Create Policy".
+24. Click on "Review Policy".
+25. Under "Name", enter "Access"
+26. Click on "Create Policy".
 
 #### Create google_download
 1. In the AWS Lambda functions overview, click on "Create function".
@@ -550,16 +551,17 @@ the Amazon Resource Names (ARNs) of the UserData table):
 10. Click on "Add".
 11. You should now be back to the configuration tab for the "google_download" lambda. Under "Designer", click on "Layers".
 12. Click on "Add a Layer".
-13. Under "Name", select "access".
+13. Under "Name", select "google_access".
 14. Under "Version", select the highest version (there should only be a version 1).
 15. Click on "Add".
-16. Under "Designer", click on "google_download".
-17. Scroll down to "Basic settings" and click "Edit".
-18. Set "Timeout" to 30 seconds.
-19. Click on "save".
-20. Under "Execution Role", click on "View the role [...] on the IAM console."
-21. Click on "Add inline policy".
-22. Switch to the "JSON" tab and enter the following
+16. Repeat the last four steps for the layers "node-rsa", "google_odv_converter" and "encryption".
+17. Under "Designer", click on "google_download".
+18. Scroll down to "Basic settings" and click "Edit".
+19. Set "Timeout" to 30 seconds.
+20. Click on "save".
+21. Under "Execution Role", click on "View the role [...] on the IAM console."
+22. Click on "Add inline policy".
+23. Switch to the "JSON" tab and enter the following
 (replace {UserData ARN} with
 the Amazon Resource Names (ARNs) of the UserData table):
 
@@ -597,9 +599,9 @@ the Amazon Resource Names (ARNs) of the UserData table):
 }
 ```
 
-23. Click on "Review Policy".
-24. Under "Name", enter "Access"
-25. Click on "Create Policy".
+24. Click on "Review Policy".
+25. Under "Name", enter "Access"
+26. Click on "Create Policy".
 
 #### Create delete_account
 1. In the AWS Lambda functions overview, click on "Create function".
