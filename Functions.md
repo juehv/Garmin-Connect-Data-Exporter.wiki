@@ -105,7 +105,7 @@ The google_registration function uses the following libraries:
 * [fs](https://nodejs.org/api/fs.html)
 * [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
 
-The function starts with reading the access.json. We use the id and secret to initiate the oauth process. This will provide an object with the access token and  refresh token, which we will store in a database. To assure the safetly of the data we will store the data under a random value. 
+The function starts with reading the access.json. We use the id and secret to initiate the oauth process. This will provide an object with the access token and  refresh token, which we will store in a database. To assure the safety of the data we will store the data under a random value. 
 
 Then it checks, how many attributes were received from the website, in order to distinguish a new user registration from an existing user reconnecting his account. In case the user wants to create a new account, the function checks, if the given e-mail address is already registered in the database or not. If not, it creates a new entry in our database by using the google token, which we saved in our database in the previous step.
 
@@ -119,7 +119,7 @@ The google_data_sync function uses the following libraries:
 * [fs](https://nodejs.org/api/fs.html)
 * [aws-sdk](https://aws.amazon.com/sdk-for-node-js/?nc1=h_ls)
 
-The function starts with reading in the e-mail address and password hash received from the website and the access.json. We check if the email is already registered and also if it is connected to Google. After authorizing the user we can ask for the fitness data of the specified user and sychronize it by encryting it and saving the data in our database for further use.
+The function starts with reading in the e-mail address and password hash received from the website and the access.json. We check if the email is already registered and also if it is connected to Google. After authorizing the user we can ask for the fitness data of the specified user and synchronize it by encrypting it and saving the data in our database for further use.
 
 ***
 
@@ -150,6 +150,6 @@ The delete_account function uses the following libraries:
 The function starts with reading in the e-mail address and password hash received from the website and the access.json. 
 To delete every data of a specific user we need to check every dynamoDB table for those specific user datas. Since the request token are immediately deleted after requesting for a UAT, we can ignore the "RequestToken"-table. 
 
-To delete a tables content we need the Primary partition key and possibly also the Primary sort key of every table. The Primary partions keys for the tables "FitnessData" and "UserAccessTokens" are saved in the table "UserData", which we can access using the e-mail, which we saved in a parameter in the previous step. The Primary partions key for the table "GoogleData" is also the e-mail address of the specified user.
+To delete a tables content we need the Primary partition key and possibly also the Primary sort key of every table. The Primary partition keys for the tables "FitnessData" and "UserAccessTokens" are saved in the table "UserData", which we can access using the e-mail, which we saved in a parameter in the previous step. The Primary partition key for the table "GoogleData" is also the e-mail address of the specified user.
 
-Since the tables "FitnessData" and "GoogleData" contain multiple datas of the user, we use the functions "onQueryFitness" and "onQueryGoogle" to iterate through the tables and deleting every existing data of the user.
+Since the tables "FitnessData" and "GoogleData" contain much data of the user, we use the functions "onQueryFitness" and "onQueryGoogle" to iterate through the tables and delete all existing data of the user.
