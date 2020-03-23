@@ -5,7 +5,8 @@
 * [Resetting your password](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#resetting-your-password)
 * [Reconnecting your Garmin-Connect account](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#reconnecting-your-garmin-connect-account)
 * [Remove access permission for DiaConvert](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#remove-access-permission-for-DiaConvert)
-* [Reconnecting your Garmin-Connect account](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#downloadingsynchronizing-your-google-fit-data)
+* [Connect with Google Fit](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#google-fit-connectionregistration)
+* [Download/Sync data](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#downloadingsynchronizing-your-google-fit-data)
 * [Deleting your account](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#deleting-your-account)
 
 #### [Developer guide](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide)
