@@ -1,5 +1,3 @@
-**This GitHub wiki is still in progress!**
-
 # DiaConvert
 
 DiaConvert is a plugin, which collects fitness data from Garmin-Connect accounts, converts it to the OpenDiabetesVault-format and makes it available for download.
