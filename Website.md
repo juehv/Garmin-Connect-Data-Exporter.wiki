@@ -36,6 +36,7 @@ For [Composer](https://getcomposer.org/), the following modules should be instal
 * phpmailer/phpmailer
 * ext-curl
 * ext-gd
+* ext-openssl
 * setasign/fpdf
 * setasign/fpdi-fpdf
 * phpseclib/phpseclib
