@@ -45,6 +45,16 @@ The workflow of the plugin is the following:
 
 ***
 
+#### Synchronizing/Downloading Google data
+* a user enters his e-mail address and password on the [google-download site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#google-data-downloadsync) and chooses, if he wants to download or only synchronize his data
+* the site contacts the [google-data-synchronization function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#synchronizing-google-data)
+* the function contacts Google Fit in order to receive the data, that has not been synchronized yet
+* after the function returns, the site contacts the [google-download function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#preparing-google-fitness-data-for-download)
+* the functions collects the data from the database, converts it into ODV using the [google-odv-converter](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#converting-google-fitness-data-to-the-opendiabetesvault-format) and sends it back to the [google-download site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#google-data-downloadsync)
+* the site hands over the data to the user in form of a .json file
+
+***
+
 #### Resetting a password
 * a user enters his e-mail address on the [password-reset request site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#password-reset-request)
 * the site contacts the [password reset function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#resetting-user-passwords) transmitting the e-mail address
