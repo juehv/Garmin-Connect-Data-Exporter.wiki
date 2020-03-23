@@ -79,9 +79,20 @@ After the API’s answer the website either displays an error message, if the lo
 
 ***
 
-#### Connecting with Google Fit
+#### Connect with Google Fit
 The site for starting the connection with Google Fit (google.php) makes a post request to the google_registration function's API, transmitting only the authentication secret. After that the user is redirected to the Google-URL received as the response.
 The site for finalizing the connection with Google Fit (google-callback.php) lets the user choose, if he already has a DiaConvert account or if he wants to create a new one. According to that, the site either transmits only authentication secret, e-mail address and password hash to the google_registration function's API for validation, or acts like the index.php site in order to create a new account.
+
+***
+
+#### Google data download/sync
+The site for syncing and downloading Google data (google-download.php) lets the user choose, if he only wants to synchronize or also download his data. First the site makes a post request to the google_data_sync function's API transmitting authentication secret, e-mail address and password hash in order to start the synchronization process.
+If the user chose to download his data, the site then proceeds to contact the google_download function's API, similar to the way the data-download.php site contacts the data_download function.
+
+***
+
+#### Delete a DiaConvert account
+The site for deleting DiaConvert accounts (delete-account.php) reads the e-mail address and password given by the user, hashes the password and contacts the delete_account function's API after a confirmation popup. With the post request, the authentication secret, e-mail address and password hash are transmitted.
 
 ***
 
