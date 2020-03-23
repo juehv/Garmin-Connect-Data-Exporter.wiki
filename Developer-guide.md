@@ -3,9 +3,9 @@ The DiaConvert plugin consists of two parts: the website and the [Node.js](https
 
 Instructions for setup can be found [here](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Setup).
 
+The workflow of the plugin is the following:
 ***
 
-The workflow of the plugin is the following:
 #### User registration
 * a new user enters his information into the [registration website](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#registration)
 * the website transmits the received information to the [start_oauth function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#starting-user-registration)
@@ -73,3 +73,10 @@ The workflow of the plugin is the following:
 * Garmin redirects the user to the API of the [callback function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#finalizing-user-registration)
 * the function requests a User Access Token from Garmin and redirects the user to the [oauth-callback site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#oauth-callback)
 * the site tells the user to wait a few minutes, until his account is created
+
+***
+
+#### Deleting an account
+* a user enters his e-mail address and password on the [delete-account site](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#delete-a-diaconvert-account) and confirms that he wants to delete his account
+* the site transmits the received information to the [delete-account function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#deleting-user-account)
+* the functions checks, if the received password hash is correct, and then deletes all data associated with the users account from the database
