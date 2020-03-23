@@ -79,6 +79,12 @@ After the API’s answer the website either displays an error message, if the lo
 
 ***
 
+#### Connecting with Google Fit
+The site for starting the connection with Google Fit (google.php) makes a post request to the google_registration function's API, transmitting only the authentication secret. After that the user is redirected to the Google-URL received as the response.
+The site for finalizing the connection with Google Fit (google-callback.php) lets the user choose, if he already has a DiaConvert account or if he wants to create a new one. According to that, the site either transmits only authentication secret, e-mail address and password hash to the google_registration function's API for validation, or acts like the index.php site in order to create a new account.
+
+***
+
 #### Configuration file
 In the configuration file (config.php) you can change:
 * the secret used to authenticate the website when communicating with the functions
