@@ -47,15 +47,15 @@ Head to the “Connect with Google Fit” tab and click on the button. This will
 ***
 
 #### Downloading/Synchronizing your Google Fit data
-After the step "Google Fit Connection/Registration you can request your collected data anytime you want. Head to the "Google Fit data download" tab on our website, fill in the e-mail address and password of your DiaConvert account. If you want to download your Google Fit data, than check the box above your e-mail, otherwise if you only want to synchronize your data just leave it blank. Afterwards click on the blue button below.
+After the step "Google Fit Connection/Registration you can request your collected Google data. Head to the "Google Fit data download" tab on our website, fill in the e-mail address and password of your DiaConvert account. If you want to download your Google Fit data, check the box above your e-mail, if you only want to synchronize the DiaConvert database with your Google Fit account, leave the box unchecked. Then click on the button below.
 
-If you chose the download function, this will trigger the conversion of you data and shortly after, a download-prompt wth a JSON file will appear. Depending on the browser you are using it is possible, that the file will be downloaded automatically, without needing your confirmation first.
+If you chose to download your data, it will be converted and a download-prompt with a JSON file will appear shortly after. Depending on the browser you are using the file may be downloaded automatically instead.
 
 ***
 
 #### Deleting your account
-If you want to delete your DiaConvert account you can head to the "Deleting an account" tab on our website, fill in the e-mail address and password of your DiaConvert account and click on the red button below.
+If you want to delete your DiaConvert account you can head to the "Deleting an account" tab on our website, fill in the e-mail address and password of your DiaConvert account and click on the button below.
 
-This will trigger a Pop-Up, which will ask you one last time if you really want to delete your data. If you still want to continue the deltion process click on the red button on the right side. Otherwise click on the blue button on the left side to cancel the process.
+This will trigger a pop-up, which will ask you to confirm you want to delete all of your data. If you are sure you want to delete your account, click on the red button. Otherwise click on the blue button in order to cancel the process.
 
 **Attention!!! Deleted data can not be restored. Your synchronized Garmin Connect and Google Fit data will be lost forever!**
