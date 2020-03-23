@@ -6,7 +6,7 @@
 * [Reconnecting your Garmin-Connect account](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#reconnecting-your-garmin-connect-account)
 * [Remove access permission for DiaConvert](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#remove-access-permission-for-DiaConvert)
 * [Connect with Google Fit](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#google-fit-connectionregistration)
-* [Download/Sync data](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#downloadingsynchronizing-your-google-fit-data)
+* [Download/Sync Google data](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#downloadingsynchronizing-your-google-fit-data)
 * [Deleting your account](https://github.com/jjoonnaasss/BP2019Garmin/wiki/User-guide#deleting-your-account)
 
 #### [Developer guide](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide)
@@ -23,6 +23,9 @@
   * [Password reset request (password-reset.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#password-reset-request)
   * [Password reset (password.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#password-reset)
   * [Reconnect Garmin-Connect (reconnect.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#reconnect-garmin-connect)
+  * [Connect with Google Fit (google.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#connect-with-google-fit)
+  * [Download/Sync Google data (google-download.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#google-data-downloadsync)
+  * [Delete Account (delete-account.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#delete-a-diaconvert-account)
   * [Configuration file (config.php)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website#configuration-file)
 
 * [Functions](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions)
