@@ -147,7 +147,7 @@ the Amazon Resource Names (ARNs) of the RequestToken, UserAccessTokens and UserD
 2. Under "Function name", enter "callback".
 3. Under "Runtime", select "Node.js 10.x".
 4. Click on "Create function".
-5. In the code editor under "Function code", copy & paste the contents of "callback/index.js".
+5. In the code editor under "Function code", copy & paste the contents of "callback/index.js". Then replace the IP (192.168.178.5) in line 66 with the URL of your webserver.
 (If you don't see an editor, select "Edit code inline" under "Code entry type".)
 6. Under "Designer", click on "Add trigger".
 7. Select "API Gateway".
@@ -415,7 +415,7 @@ the Amazon Resource Names (ARNs) of the UserData table):
 2. Under "Function name", enter "google_registration".
 3. Under "Runtime", select "Node.js 10.x".
 4. Click on "Create function".
-5. In the code editor under "Function code", copy & paste the contents of "google_registration/index.js".
+5. In the code editor under "Function code", copy & paste the contents of "google_registration/index.js". Then replace the IP (192.168.178.5) in line 352 with the URL of your webserver.
 (If you don't see an editor, select "Edit code inline" under "Code entry type".)
 6. Under "Designer", click on "Add trigger".
 7. Select "API Gateway".
@@ -671,9 +671,14 @@ In case you are going to host the website without using composer, skip steps 4 a
 Now you need to change the values in the config.php in /var/www:
 
 * $secret: the app_secret from your access.json
+* $google_secret: the app_secret from your google_access.json
 * $start_oauth_link: the link to the API of your start_oauth function
 * $password_reset_link: the link to the API of your password_reset function
+* $delete_account_link: the link to the API of your delete_account function
 * $google_link: the link to the API of your google_registration function
+* $google_d_link: the link to the API of your google_download function
+* $google_data_sync_link: the link to the API of your google_data function
+* $google_rsa_private_key: the rsa private key you created for your google_access.json
 * $dd_link: the link to the API of your data_download function
 * $dd_rsa_private_key: the rsa private key you created for your access.json
 * $SMTPSecure: either “tls” or “ssl”, depends on the mail provider you are using
