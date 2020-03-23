@@ -52,7 +52,7 @@ Finally, the user either gets shown an error message, telling him the entered e-
 ***
 
 #### Oauth-Callback
-The Oauth-Callback site (callback.php) is only used, when the Garmin website redirects users to it, after they agreed to the connection of their Garmin-Connect account with DiaData. This site only displays a short text, telling the user to wait a few minutes until their DiaData account has been created. This text can be edited in the config.php.
+The Oauth-Callback site (callback.php) is only used, when the Garmin website redirects users to it, after they agreed to the connection of their Garmin-Connect account with DiaConvert. This site only displays a short text, telling the user to wait a few minutes until their DiaConvert account has been created. This text can be edited in the config.php.
 
 ***
 
@@ -62,7 +62,7 @@ The Data download site (data-download.php) checks if the input forms contain tex
 ***
 
 #### Password reset request
-The Password reset request site (password-reset.php) first checks, if an e-mail address with the correct form has been entered. After that it makes a post request to the password_reset function’s API, transmitting the e-mail address, a random value for identifying the request later and the authentication secret.  After the API’s answer the site sends an e-mail to the entered e-mail address, if the address is registered at DiaData. The e-mail contains a link, including the random value and the address, which can be used to reset the password. 
+The Password reset request site (password-reset.php) first checks, if an e-mail address with the correct form has been entered. After that it makes a post request to the password_reset function’s API, transmitting the e-mail address, a random value for identifying the request later and the authentication secret.  After the API’s answer the site sends an e-mail to the entered e-mail address, if the address is registered at DiaConvert. The e-mail contains a link, including the random value and the address, which can be used to reset the password. 
 In all cases the site then displays a message, telling the user that an e-mail has been sent, even if no e-mail has been sent, in case the address was not already registered. This is done to prevent the possibility of requesting password-reset e-mails to find out, which ones are already registered.
 
 ***
@@ -75,7 +75,7 @@ After the API’s answer the site either displays a success message, if the new 
 
 #### Reconnect Garmin-Connect
 The site for reconnecting with Garmin-Connect (reconnect.php) checks, if an e-mail address in the correct form and a password have been entered, hashes the password using sha3-512 and makes a post request to the start_oauth function’s API. The post request transmits the e-mail address, the password hash, the authentication secret and the code-word “reconnect”.
-After the API’s answer the website either displays an error message, if the login with the entered e-mail address and password was not successful, or redirects the user to the Garmin website for agreeing to the connection with DiaData.
+After the API’s answer the website either displays an error message, if the login with the entered e-mail address and password was not successful, or redirects the user to the Garmin website for agreeing to the connection with DiaConvert.
 
 ***
 
