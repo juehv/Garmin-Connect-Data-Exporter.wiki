@@ -31,7 +31,7 @@
 * [Functions](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions)
   * [Starting user registration (start_oauth/index.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#starting-user-registration)
   * [Finalizing user registration (callback/index.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#finalizing-user-registration)
-  * [Encrypting user access token secrets (encryption.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#encrypting-user-access-token-secrets)
+  * [Encrypting user access token secrets and fitness data (encryption.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#encrypting-user-access-token-secrets-and-fitness-data)
   * [Ping handling (ping/index.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#ping-handling)
   * [Preparing fitness data for download (data_download/index.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#preparing-fitness-data-for-download)
   * [Converting fitness data to the OpenDiabetesVault format (odv_converter.js)](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#converting-fitness-data-to-the-OpenDiabetesVault-format)
