@@ -12,7 +12,7 @@
 #### [Developer guide](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide)
 * [Overview](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Developer-guide#overview)
 * [Setup](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Setup)
-  * [Preperations](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Setup#preparations)
+  * [Preparations](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Setup#preparations)
   * [Lambda functions setup](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Setup#lambda-functions-setup)
   * [Website setup](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Setup#website-setup)
 * [Website](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Website)
