@@ -1,7 +1,9 @@
 If you want to run DiaConvert yourself, you need to setup both the website and the AWS Lambda functions separately. To be able to run the functions, you need to have an [AWS account](https://aws.amazon.com/?nc1=h_ls). 
 
 Before setting up website and functions, you need to create an application at the [Garmin Developer Portal](https://developerportal.garmin.com/) and a project at the [Google API Console](https://console.developers.google.com/projectselector2/apis/dashboard).
+
 In order to set up the Garmin application, you need to have a program at the [Garmin Developer Portal](https://developerportal.garmin.com/). Then head to the tab "Apps" and create a new app. Fill in the required information, use a placeholder for the callback URL and confirm. Remember to come back later, as you need to change the callback URL to the API of your [callback lambda function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#finalizing-user-registration).
+Go to "API Tools" -> "Endpoint Configuration" and make sure all endpoints are enabled and linked to the API of your [ping lambda function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#ping-handling).
 
 In order to set up the Google project, follow the steps of the paragraph "Setting up OAuth 2.0" on [this page](https://developers.google.com/identity/protocols/oauth2/openid-connect#appsetup). Keep in mind to use a placeholder when setting the redirect URI, come back later and change it to the API of your [google_registration lambda function](https://github.com/jjoonnaasss/BP2019Garmin/wiki/Functions#registrating-google-fit).
 
